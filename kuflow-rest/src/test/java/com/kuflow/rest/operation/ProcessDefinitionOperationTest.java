@@ -132,6 +132,7 @@ public class ProcessDefinitionOperationTest extends AbstractOperationTest {
         assertThat(processDefinition.getId()).isEqualTo(PROCESS_DEFINITION_ID);
         assertThat(processDefinition.getVersion().getState()).isEqualTo(ProcessDefinitionVersionState.DRAFT);
         assertThat(processDefinition.getRevision()).hasSize(64);
+        assertThat(processDefinition.getDocumentRetentionDays()).isEqualTo(90);
         assertThat(processDefinition.getWorkflowDefinition()).containsKey("document");
 
         ProcessDefinitionStructureDataDefinitionEntry expense = processDefinition.getStructureDataDefinitionEntries().get(0);

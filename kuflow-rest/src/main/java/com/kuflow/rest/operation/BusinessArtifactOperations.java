@@ -418,11 +418,16 @@ public class BusinessArtifactOperations {
      * Download document
      * <p>
      * Given a document uri, download a document from a business artifact.
+     * <p>
+     * A {@code kuflow-file:} reference with {@code deleted-at} points to a document whose content was deleted by the
+     * document retention of its process definition: it is rejected without calling the API, which would answer
+     * {@code 404}.
      *
      * @param id The resource ID.
      * @param documentUri Document URI to download.
      * @param context The context to associate with this operation.
-     * @throws IllegalArgumentException thrown if parameters fail the validation.
+     * @throws IllegalArgumentException thrown if parameters fail the validation, or if the document reference says that
+     * its content was deleted by the document retention.
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
      * @return the response body along with {@link Response}.
@@ -432,6 +437,8 @@ public class BusinessArtifactOperations {
     @Deprecated
     @ServiceMethod(returns = ReturnType.SINGLE)
     public Response<BinaryData> downloadBusinessArtifactDocumentWithResponse(UUID id, String documentUri, Context context) {
+        Validation.checkDocumentNotDeleted(documentUri);
+
         return this.service.downloadBusinessArtifactDocumentWithResponse(id, documentUri, context);
     }
 
@@ -439,10 +446,15 @@ public class BusinessArtifactOperations {
      * Download document
      * <p>
      * Given a document uri, download a document from a business artifact.
+     * <p>
+     * A {@code kuflow-file:} reference with {@code deleted-at} points to a document whose content was deleted by the
+     * document retention of its process definition: it is rejected without calling the API, which would answer
+     * {@code 404}.
      *
      * @param id The resource ID.
      * @param documentUri Document URI to download.
-     * @throws IllegalArgumentException thrown if parameters fail the validation.
+     * @throws IllegalArgumentException thrown if parameters fail the validation, or if the document reference says that
+     * its content was deleted by the document retention.
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
      * @return the response.

@@ -23,11 +23,14 @@
 
 package com.kuflow.rest.operation;
 
+import static com.github.tomakehurst.wiremock.client.WireMock.anyRequestedFor;
+import static com.github.tomakehurst.wiremock.client.WireMock.anyUrl;
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;
 import static com.github.tomakehurst.wiremock.client.WireMock.created;
 import static com.github.tomakehurst.wiremock.client.WireMock.delete;
 import static com.github.tomakehurst.wiremock.client.WireMock.deleteRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.exactly;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.givenThat;
 import static com.github.tomakehurst.wiremock.client.WireMock.matchingJsonPath;
@@ -671,5 +674,41 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
         assertThat(businessArtifactFeedItem.getId()).isEqualTo(feedItemId);
         assertThat(businessArtifactFeedItem.getStatus()).isEqualTo(BusinessArtifactFeedItemStatus.COMPLETED);
         assertThat(businessArtifactFeedItem.getFinishedAt()).isNotNull();
+    }
+
+    @Test
+    @DisplayName(
+        "GIVEN a deleted document reference WHEN download business artifact document THEN an IllegalArgumentException is thrown and no request is sent"
+    )
+    public void givenADeletedDocumentReferenceWhenDownloadBusinessArtifactDocumentThenAnIllegalArgumentExceptionIsThrownAndNoRequestIsSent() {
+        UUID id = UUID.fromString("80d8c9a1-e3d2-4c35-a0a9-77ec21d28950");
+        String documentUri =
+            "kuflow-file:uri=ku:process/aaa/document/bbb;type=text/plain;size=12;name=test.txt;deleted-at=2026-12-01T10%3A00%3A00Z;";
+
+        assertThatThrownBy(() -> this.kuFlowRestClient.getBusinessArtifactOperations().downloadBusinessArtifactDocument(id, documentUri))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("The document 'test.txt' was deleted by the document retention on 2026-12-01T10:00:00Z");
+
+        verify(exactly(0), anyRequestedFor(anyUrl()));
+    }
+
+    @Test
+    @DisplayName(
+        "GIVEN a deleted document reference WHEN download business artifact document with response THEN an IllegalArgumentException is thrown and no request is sent"
+    )
+    public void givenADeletedDocumentReferenceWhenDownloadBusinessArtifactDocumentWithResponseThenAnIllegalArgumentExceptionIsThrownAndNoRequestIsSent() {
+        UUID id = UUID.fromString("80d8c9a1-e3d2-4c35-a0a9-77ec21d28950");
+        String documentUri =
+            "kuflow-file:uri=ku:process/aaa/document/bbb;type=text/plain;size=12;name=test.txt;deleted-at=2026-12-01T10%3A00%3A00Z;";
+
+        assertThatThrownBy(() ->
+            this.kuFlowRestClient
+                .getBusinessArtifactOperations()
+                .downloadBusinessArtifactDocumentWithResponse(id, documentUri, Context.NONE)
+        )
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("The document 'test.txt' was deleted by the document retention on 2026-12-01T10:00:00Z");
+
+        verify(exactly(0), anyRequestedFor(anyUrl()));
     }
 }

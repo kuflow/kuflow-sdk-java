@@ -25,6 +25,8 @@ package com.kuflow.rest.model;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -48,6 +50,8 @@ public class KuFlowFile {
     private static final String METADATA_SIZE = "size";
 
     private static final String METADATA_ORIGINAL_NAME = "original-name";
+
+    private static final String METADATA_DELETED_AT = "deleted-at";
 
     public static Optional<KuFlowFile> from(String source) {
         if (source == null || !source.toLowerCase().startsWith(PREFIX)) {
@@ -81,6 +85,7 @@ public class KuFlowFile {
         String name = keyValueMap.remove(METADATA_NAME);
         Long size = parseLong(keyValueMap.remove(METADATA_SIZE));
         String originalName = keyValueMap.remove(METADATA_ORIGINAL_NAME);
+        Instant deletedAt = parseInstant(keyValueMap.remove(METADATA_DELETED_AT));
 
         if (uri == null || type == null || name == null || size == null) {
             LOGGER.debug("Wrong format some parts are missing 'uri={}' 'type={}' 'name={}' 'size={}'", uri, type, name, size);
@@ -88,7 +93,7 @@ public class KuFlowFile {
             return Optional.empty();
         }
 
-        KuFlowFile value = new KuFlowFile(source, uri, type, name, size, originalName, keyValueMap);
+        KuFlowFile value = new KuFlowFile(source, uri, type, name, size, originalName, deletedAt, keyValueMap);
 
         return Optional.of(value);
     }
@@ -99,6 +104,7 @@ public class KuFlowFile {
     private final String name;
     private final Long size;
     private final String originalName;
+    private final Instant deletedAt;
     private final Map<String, String> unknownMetadata;
 
     private KuFlowFile(
@@ -108,6 +114,7 @@ public class KuFlowFile {
         String name,
         Long size,
         String originalName,
+        Instant deletedAt,
         Map<String, String> unknownMetadata
     ) {
         this.source = Objects.requireNonNull(source, "'source' must be not null");
@@ -117,6 +124,7 @@ public class KuFlowFile {
         this.size = Objects.requireNonNull(size, "'size' must be not null");
 
         this.originalName = originalName;
+        this.deletedAt = deletedAt;
 
         this.unknownMetadata = Objects.requireNonNull(unknownMetadata, "'unknownMetadata' must be not null");
     }
@@ -143,6 +151,16 @@ public class KuFlowFile {
 
     public Optional<String> getOriginalName() {
         return Optional.ofNullable(this.originalName);
+    }
+
+    /**
+     * When the content of the document was deleted by the document retention of its process definition. A deleted document
+     * keeps its reference, but downloading it answers 404.
+     *
+     * @return the date of the deletion, empty when the content of the document is available.
+     */
+    public Optional<Instant> getDeletedAt() {
+        return Optional.ofNullable(this.deletedAt);
     }
 
     public Map<String, String> getUnknownMetadata() {
@@ -186,6 +204,18 @@ public class KuFlowFile {
         try {
             return Long.valueOf(value);
         } catch (NumberFormatException ex) {
+            return null;
+        }
+    }
+
+    private static Instant parseInstant(String value) {
+        if (value == null) {
+            return null;
+        }
+
+        try {
+            return Instant.parse(value);
+        } catch (DateTimeParseException ex) {
             return null;
         }
     }

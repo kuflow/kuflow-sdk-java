@@ -107,6 +107,14 @@ public final class ProcessDefinition extends AbstractAudited {
     private Boolean idSequentialSupport;
 
     /*
+     * The days the documents of its finished processes are kept, counted from when a process is closed (no
+     * task left open and no action running). Then their content is deleted: the processes, their values and
+     * their history stay, and each reference gets `deleted-at`. Absent, the documents are kept for ever.
+     */
+    @Generated
+    private Integer documentRetentionDays;
+
+    /*
      * The startAvailableDate property.
      */
     @Generated
@@ -421,6 +429,34 @@ public final class ProcessDefinition extends AbstractAudited {
     @Generated
     public ProcessDefinition setIdSequentialSupport(Boolean idSequentialSupport) {
         this.idSequentialSupport = idSequentialSupport;
+        return this;
+    }
+
+    /**
+     * Get the documentRetentionDays property: The days the documents of its finished processes are kept, counted from
+     * when a process is closed (no
+     * task left open and no action running). Then their content is deleted: the processes, their values and
+     * their history stay, and each reference gets `deleted-at`. Absent, the documents are kept for ever.
+     *
+     * @return the documentRetentionDays value.
+     */
+    @Generated
+    public Integer getDocumentRetentionDays() {
+        return this.documentRetentionDays;
+    }
+
+    /**
+     * Set the documentRetentionDays property: The days the documents of its finished processes are kept, counted from
+     * when a process is closed (no
+     * task left open and no action running). Then their content is deleted: the processes, their values and
+     * their history stay, and each reference gets `deleted-at`. Absent, the documents are kept for ever.
+     *
+     * @param documentRetentionDays the documentRetentionDays value to set.
+     * @return the ProcessDefinition object itself.
+     */
+    @Generated
+    public ProcessDefinition setDocumentRetentionDays(Integer documentRetentionDays) {
+        this.documentRetentionDays = documentRetentionDays;
         return this;
     }
 
@@ -812,6 +848,7 @@ public final class ProcessDefinition extends AbstractAudited {
         jsonWriter.writeStringField("description", this.description);
         jsonWriter.writeBooleanField("encrypted", this.encrypted);
         jsonWriter.writeBooleanField("idSequentialSupport", this.idSequentialSupport);
+        jsonWriter.writeNumberField("documentRetentionDays", this.documentRetentionDays);
         jsonWriter.writeStringField(
             "startAvailableDate",
             this.startAvailableDate == null ? null : DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(this.startAvailableDate)
@@ -911,6 +948,8 @@ public final class ProcessDefinition extends AbstractAudited {
                     deserializedProcessDefinition.encrypted = reader.getNullable(JsonReader::getBoolean);
                 } else if ("idSequentialSupport".equals(fieldName)) {
                     deserializedProcessDefinition.idSequentialSupport = reader.getNullable(JsonReader::getBoolean);
+                } else if ("documentRetentionDays".equals(fieldName)) {
+                    deserializedProcessDefinition.documentRetentionDays = reader.getNullable(JsonReader::getInt);
                 } else if ("startAvailableDate".equals(fieldName)) {
                     deserializedProcessDefinition.startAvailableDate = reader.getNullable(nonNullReader ->
                         CoreUtils.parseBestOffsetDateTime(nonNullReader.getString())

@@ -24,16 +24,22 @@
 package com.kuflow.rest.operation;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.absent;
+import static com.github.tomakehurst.wiremock.client.WireMock.anyRequestedFor;
+import static com.github.tomakehurst.wiremock.client.WireMock.anyUrl;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.exactly;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.givenThat;
 import static com.github.tomakehurst.wiremock.client.WireMock.ok;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.verify;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.azure.core.http.rest.Response;
 import com.azure.core.util.BinaryData;
+import com.azure.core.util.Context;
 import com.kuflow.rest.model.Document;
 import com.kuflow.rest.model.DocumentReference;
 import java.nio.charset.StandardCharsets;
@@ -133,5 +139,54 @@ public class DocumentOperationTest extends AbstractOperationTest {
         BinaryData result = this.kuFlowRestClient.getDocumentOperations().downloadDocument(documentUri);
 
         assertThat(result.toString()).isEqualTo("test content");
+    }
+
+    @Test
+    @DisplayName(
+        "GIVEN a deleted document reference WHEN download a document THEN an IllegalArgumentException is thrown and no request is sent"
+    )
+    public void givenADeletedDocumentReferenceWhenDownloadADocumentThenAnIllegalArgumentExceptionIsThrownAndNoRequestIsSent() {
+        String documentUri =
+            "kuflow-file:uri=ku:process/aaa/document/bbb;type=text/plain;size=12;name=test.txt;deleted-at=2026-12-01T10%3A00%3A00Z;";
+
+        assertThatThrownBy(() -> this.kuFlowRestClient.getDocumentOperations().downloadDocument(documentUri))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("The document 'test.txt' was deleted by the document retention on 2026-12-01T10:00:00Z");
+
+        verify(exactly(0), anyRequestedFor(anyUrl()));
+    }
+
+    @Test
+    @DisplayName(
+        "GIVEN a deleted document reference WHEN download a document with response THEN an IllegalArgumentException is thrown and no request is sent"
+    )
+    public void givenADeletedDocumentReferenceWhenDownloadADocumentWithResponseThenAnIllegalArgumentExceptionIsThrownAndNoRequestIsSent() {
+        String documentUri =
+            "kuflow-file:uri=ku:process/aaa/document/bbb;type=text/plain;size=12;name=test.txt;deleted-at=2026-12-01T10%3A00%3A00Z;";
+
+        assertThatThrownBy(() -> this.kuFlowRestClient.getDocumentOperations().downloadDocumentWithResponse(documentUri, Context.NONE))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("The document 'test.txt' was deleted by the document retention on 2026-12-01T10:00:00Z");
+
+        verify(exactly(0), anyRequestedFor(anyUrl()));
+    }
+
+    @Test
+    @DisplayName("GIVEN a document reference WHEN download a document with response THEN the request is sent and content is returned")
+    public void givenADocumentReferenceWhenDownloadADocumentWithResponseThenTheRequestIsSentAndContentIsReturned() {
+        String documentUri = "kuflow-file:uri=ku:process/aaa/document/bbb;type=text/plain;size=12;name=test.txt;";
+
+        givenThat(
+            get(urlPathEqualTo("/v2024-06-14/documents/~actions/download"))
+                .withQueryParam("documentUri", equalTo(documentUri))
+                .willReturn(ok().withHeader("Content-Type", "application/octet-stream").withBody("test content"))
+        );
+
+        Response<BinaryData> response = this.kuFlowRestClient
+            .getDocumentOperations()
+            .downloadDocumentWithResponse(documentUri, Context.NONE);
+
+        assertThat(response.getValue().toString()).isEqualTo("test content");
+        verify(exactly(1), anyRequestedFor(anyUrl()));
     }
 }

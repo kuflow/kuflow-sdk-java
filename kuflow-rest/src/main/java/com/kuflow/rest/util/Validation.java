@@ -24,6 +24,7 @@
 package com.kuflow.rest.util;
 
 import com.kuflow.rest.model.Document;
+import com.kuflow.rest.model.KuFlowFile;
 import java.net.URI;
 import java.net.URL;
 import java.util.Objects;
@@ -39,6 +40,29 @@ public class Validation {
         if (document.getFileContent().getLength() == 0) {
             throw new IllegalArgumentException("File size must be greater that 0");
         }
+    }
+
+    /**
+     * Rejects a {@code kuflow-file:} reference whose document content was deleted by the document retention of its
+     * process definition, that is, one with {@code deleted-at}. Any other value, a plain {@code ku:} document uri
+     * included, is accepted.
+     *
+     * @param documentUri Document URI, in {@code kuflow-file:} or {@code ku:} form.
+     * @throws IllegalArgumentException thrown if the reference says that the content of the document was deleted.
+     */
+    public static void checkDocumentNotDeleted(String documentUri) {
+        KuFlowFile kuFlowFile = KuFlowFile.from(documentUri).orElse(null);
+        if (kuFlowFile == null || kuFlowFile.getDeletedAt().isEmpty()) {
+            return;
+        }
+
+        String message = String.format(
+            "The document '%s' was deleted by the document retention on %s",
+            kuFlowFile.getName(),
+            kuFlowFile.getDeletedAt().get()
+        );
+
+        throw new IllegalArgumentException(message);
     }
 
     public static void checkValidURL(String url, String message) {
