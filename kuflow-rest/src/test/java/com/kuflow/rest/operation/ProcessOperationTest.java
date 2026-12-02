@@ -24,10 +24,13 @@
 package com.kuflow.rest.operation;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.absent;
+import static com.github.tomakehurst.wiremock.client.WireMock.anyRequestedFor;
+import static com.github.tomakehurst.wiremock.client.WireMock.anyUrl;
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;
 import static com.github.tomakehurst.wiremock.client.WireMock.delete;
 import static com.github.tomakehurst.wiremock.client.WireMock.deleteRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.exactly;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.givenThat;
 import static com.github.tomakehurst.wiremock.client.WireMock.matchingJsonPath;
@@ -40,8 +43,10 @@ import static com.github.tomakehurst.wiremock.client.WireMock.put;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.verify;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.azure.core.util.BinaryData;
+import com.azure.core.util.Context;
 import com.kuflow.rest.model.AbstractDeleted;
 import com.kuflow.rest.model.DeletedQueryParam;
 import com.kuflow.rest.model.Document;
@@ -575,5 +580,39 @@ public class ProcessOperationTest extends AbstractOperationTest {
         BinaryData result = this.kuFlowRestClient.getProcessOperations().downloadProcessDocument(processId, documentUri);
 
         assertThat(result.toString()).isEqualTo("test content");
+    }
+
+    @Test
+    @DisplayName(
+        "GIVEN a deleted document reference WHEN download process document THEN an IllegalArgumentException is thrown and no request is sent"
+    )
+    public void givenADeletedDocumentReferenceWhenDownloadProcessDocumentThenAnIllegalArgumentExceptionIsThrownAndNoRequestIsSent() {
+        UUID id = UUID.fromString("80d8c9a1-e3d2-4c35-a0a9-77ec21d28950");
+        String documentUri =
+            "kuflow-file:uri=ku:process/aaa/document/bbb;type=text/plain;size=12;name=test.txt;deleted-at=2026-12-01T10%3A00%3A00Z;";
+
+        assertThatThrownBy(() -> this.kuFlowRestClient.getProcessOperations().downloadProcessDocument(id, documentUri))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("The document 'test.txt' was deleted by the document retention on 2026-12-01T10:00:00Z");
+
+        verify(exactly(0), anyRequestedFor(anyUrl()));
+    }
+
+    @Test
+    @DisplayName(
+        "GIVEN a deleted document reference WHEN download process document with response THEN an IllegalArgumentException is thrown and no request is sent"
+    )
+    public void givenADeletedDocumentReferenceWhenDownloadProcessDocumentWithResponseThenAnIllegalArgumentExceptionIsThrownAndNoRequestIsSent() {
+        UUID id = UUID.fromString("80d8c9a1-e3d2-4c35-a0a9-77ec21d28950");
+        String documentUri =
+            "kuflow-file:uri=ku:process/aaa/document/bbb;type=text/plain;size=12;name=test.txt;deleted-at=2026-12-01T10%3A00%3A00Z;";
+
+        assertThatThrownBy(() ->
+            this.kuFlowRestClient.getProcessOperations().downloadProcessDocumentWithResponse(id, documentUri, Context.NONE)
+        )
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("The document 'test.txt' was deleted by the document retention on 2026-12-01T10:00:00Z");
+
+        verify(exactly(0), anyRequestedFor(anyUrl()));
     }
 }

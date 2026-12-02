@@ -25,6 +25,7 @@ package com.kuflow.rest.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Instant;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -104,5 +105,74 @@ public class KuFlowFileTest {
         assertThat(parsedFile.getName()).isEqualTo("dummy.pdf");
         assertThat(parsedFile.getUnknownMetadataItem("unknown-key1")).isEqualTo("unknown-value1");
         assertThat(parsedFile.getUnknownMetadataItem("unknown-key2")).isEqualTo("unknown-value2");
+    }
+
+    @Test
+    @DisplayName("GIVEN a reference without deleted-at WHEN parse value THEN deleted at is empty")
+    public void givenAReferenceWithoutDeletedAtWhenParseValueThenDeletedAtIsEmpty() {
+        KuFlowFile parsedFile = KuFlowFile.from(
+            "kuflow-file:uri=ku:dummy/xxx-ssss-yyyy;type=application/pdf;size=11111;name=dummy.pdf;"
+        ).orElseThrow();
+
+        assertThat(parsedFile.getDeletedAt()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("GIVEN a reference with deleted-at WHEN parse value THEN deleted at is returned and it is not an unknown metadata")
+    public void givenAReferenceWithDeletedAtWhenParseValueThenDeletedAtIsReturnedAndItIsNotAnUnknownMetadata() {
+        KuFlowFile parsedFile = KuFlowFile.from(
+            "kuflow-file:uri=ku:dummy/xxx-ssss-yyyy;type=application/pdf;size=11111;name=dummy.pdf;deleted-at=2026-12-01T10:00:00Z;"
+        ).orElseThrow();
+
+        assertThat(parsedFile.getUri()).isEqualTo("ku:dummy/xxx-ssss-yyyy");
+        assertThat(parsedFile.getDeletedAt()).contains(Instant.parse("2026-12-01T10:00:00Z"));
+        assertThat(parsedFile.getUnknownMetadata()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("GIVEN a reference with an URL encoded deleted-at WHEN parse value THEN deleted at is decoded")
+    public void givenAReferenceWithAnUrlEncodedDeletedAtWhenParseValueThenDeletedAtIsDecoded() {
+        KuFlowFile parsedFile = KuFlowFile.from(
+            "kuflow-file:uri=ku:dummy/xxx-ssss-yyyy;type=application/pdf;size=11111;name=dummy.pdf;deleted-at=2026-12-01T10%3A00%3A00.123Z;"
+        ).orElseThrow();
+
+        assertThat(parsedFile.getDeletedAt()).contains(Instant.parse("2026-12-01T10:00:00.123Z"));
+    }
+
+    @Test
+    @DisplayName("GIVEN a reference with deleted-at and unknown keys WHEN parse value THEN unknown keys are kept")
+    public void givenAReferenceWithDeletedAtAndUnknownKeysWhenParseValueThenUnknownKeysAreKept() {
+        KuFlowFile parsedFile = KuFlowFile.from(
+            "kuflow-file:uri=ku:dummy/xxx-ssss-yyyy;type=application/pdf;size=11111;name=dummy.pdf;deleted-at=2026-12-01T10%3A00%3A00Z;unknown-key=unknown-value;"
+        ).orElseThrow();
+
+        assertThat(parsedFile.getDeletedAt()).contains(Instant.parse("2026-12-01T10:00:00Z"));
+        assertThat(parsedFile.getUnknownMetadataItem("unknown-key")).isEqualTo("unknown-value");
+    }
+
+    @Test
+    @DisplayName("GIVEN a reference with an invalid deleted-at WHEN parse value THEN the reference is parsed and deleted at is empty")
+    public void givenAReferenceWithAnInvalidDeletedAtWhenParseValueThenTheReferenceIsParsedAndDeletedAtIsEmpty() {
+        KuFlowFile parsedFile = KuFlowFile.from(
+            "kuflow-file:uri=ku:dummy/xxx-ssss-yyyy;type=application/pdf;size=11111;name=dummy.pdf;deleted-at=yesterday;"
+        ).orElseThrow();
+
+        assertThat(parsedFile.getName()).isEqualTo("dummy.pdf");
+        assertThat(parsedFile.getDeletedAt()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("GIVEN a reference with deleted-at WHEN parse its string value THEN the same reference is returned")
+    public void givenAReferenceWithDeletedAtWhenParseItsStringValueThenTheSameReferenceIsReturned() {
+        String source =
+            "kuflow-file:uri=ku:dummy/xxx-ssss-yyyy;type=application/pdf;size=11111;name=with%20spaces.pdf;deleted-at=2026-12-01T10%3A00%3A00Z;";
+        KuFlowFile parsedFile = KuFlowFile.from(source).orElseThrow();
+
+        KuFlowFile reparsedFile = KuFlowFile.from(parsedFile.toString()).orElseThrow();
+
+        assertThat(parsedFile.toString()).isEqualTo(source);
+        assertThat(reparsedFile).isEqualTo(parsedFile);
+        assertThat(reparsedFile.getName()).isEqualTo("with spaces.pdf");
+        assertThat(reparsedFile.getDeletedAt()).isEqualTo(parsedFile.getDeletedAt());
     }
 }

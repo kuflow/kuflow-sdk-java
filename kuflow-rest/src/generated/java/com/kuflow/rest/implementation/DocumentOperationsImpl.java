@@ -623,7 +623,8 @@ public final class DocumentOperationsImpl {
      * by the upload operations and a plain `ku:` document uri.
      *
      * The credentials must be able to read the resource that owns the document; a document outside
-     * their reach, or a uri that does not resolve to a document, answers `404`.
+     * their reach, or a uri that does not resolve to a document, answers `404`. So does a document deleted by the
+     * document retention of its process definition: its `kuflow-file:` reference carries `deleted-at`.
      *
      * @param documentUri Document URI to download, in `kuflow-file:` or `ku:` form.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
@@ -643,7 +644,8 @@ public final class DocumentOperationsImpl {
      * by the upload operations and a plain `ku:` document uri.
      *
      * The credentials must be able to read the resource that owns the document; a document outside
-     * their reach, or a uri that does not resolve to a document, answers `404`.
+     * their reach, or a uri that does not resolve to a document, answers `404`. So does a document deleted by the
+     * document retention of its process definition: its `kuflow-file:` reference carries `deleted-at`.
      *
      * @param documentUri Document URI to download, in `kuflow-file:` or `ku:` form.
      * @param context The context to associate with this operation.
@@ -665,7 +667,8 @@ public final class DocumentOperationsImpl {
      * by the upload operations and a plain `ku:` document uri.
      *
      * The credentials must be able to read the resource that owns the document; a document outside
-     * their reach, or a uri that does not resolve to a document, answers `404`.
+     * their reach, or a uri that does not resolve to a document, answers `404`. So does a document deleted by the
+     * document retention of its process definition: its `kuflow-file:` reference carries `deleted-at`.
      *
      * @param documentUri Document URI to download, in `kuflow-file:` or `ku:` form.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
@@ -685,7 +688,8 @@ public final class DocumentOperationsImpl {
      * by the upload operations and a plain `ku:` document uri.
      *
      * The credentials must be able to read the resource that owns the document; a document outside
-     * their reach, or a uri that does not resolve to a document, answers `404`.
+     * their reach, or a uri that does not resolve to a document, answers `404`. So does a document deleted by the
+     * document retention of its process definition: its `kuflow-file:` reference carries `deleted-at`.
      *
      * @param documentUri Document URI to download, in `kuflow-file:` or `ku:` form.
      * @param context The context to associate with this operation.
@@ -706,7 +710,8 @@ public final class DocumentOperationsImpl {
      * by the upload operations and a plain `ku:` document uri.
      *
      * The credentials must be able to read the resource that owns the document; a document outside
-     * their reach, or a uri that does not resolve to a document, answers `404`.
+     * their reach, or a uri that does not resolve to a document, answers `404`. So does a document deleted by the
+     * document retention of its process definition: its `kuflow-file:` reference carries `deleted-at`.
      *
      * @param documentUri Document URI to download, in `kuflow-file:` or `ku:` form.
      * @param context The context to associate with this operation.
@@ -728,7 +733,8 @@ public final class DocumentOperationsImpl {
      * by the upload operations and a plain `ku:` document uri.
      *
      * The credentials must be able to read the resource that owns the document; a document outside
-     * their reach, or a uri that does not resolve to a document, answers `404`.
+     * their reach, or a uri that does not resolve to a document, answers `404`. So does a document deleted by the
+     * document retention of its process definition: its `kuflow-file:` reference carries `deleted-at`.
      *
      * @param documentUri Document URI to download, in `kuflow-file:` or `ku:` form.
      * @throws IllegalArgumentException thrown if parameters fail the validation.

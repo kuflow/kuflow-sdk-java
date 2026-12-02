@@ -42,6 +42,9 @@
  * * `kuflow-file:` values are document references: they wrap a `ku:` document URI together with its
  * metadata using the format
  * `kuflow-file:uri=&lt;ku-uri&gt;;type=&lt;media-type&gt;;size=&lt;bytes&gt;;name=&lt;file-name&gt;;`.
+ * A document deleted by the document retention of its process definition keeps its reference in the value,
+ * with one more key, `deleted-at=&lt;date-time&gt;` (ISO 8601): its content is gone and downloading it answers `404`.
+ * Clients must ignore the keys they do not know.
  *
  * Operations that receive a document URI accept both the full `kuflow-file:` reference and the inner
  * `ku:` document URI.

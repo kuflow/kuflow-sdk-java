@@ -150,16 +150,23 @@ public class DocumentOperations {
      * Given a document uri, download its content. Accepts both the {@code kuflow-file:} reference returned by the
      * upload operations and a plain {@code ku:} document uri. The credentials must be able to read the resource that
      * owns the document.
+     * <p>
+     * A {@code kuflow-file:} reference with {@code deleted-at} points to a document whose content was deleted by the
+     * document retention of its process definition: it is rejected without calling the API, which would answer
+     * {@code 404}. A plain {@code ku:} document uri is always sent to the API.
      *
      * @param documentUri Document URI to download, in {@code kuflow-file:} or {@code ku:} form.
      * @param context The context to associate with this operation.
-     * @throws IllegalArgumentException thrown if parameters fail the validation.
+     * @throws IllegalArgumentException thrown if parameters fail the validation, or if the document reference says that
+     * its content was deleted by the document retention.
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
      * @return the response body along with {@link Response}.
      */
     @ServiceMethod(returns = ReturnType.SINGLE)
     public Response<BinaryData> downloadDocumentWithResponse(String documentUri, Context context) {
+        Validation.checkDocumentNotDeleted(documentUri);
+
         return this.service.downloadDocumentWithResponse(documentUri, context);
     }
 
@@ -169,9 +176,14 @@ public class DocumentOperations {
      * Given a document uri, download its content. Accepts both the {@code kuflow-file:} reference returned by the
      * upload operations and a plain {@code ku:} document uri. The credentials must be able to read the resource that
      * owns the document.
+     * <p>
+     * A {@code kuflow-file:} reference with {@code deleted-at} points to a document whose content was deleted by the
+     * document retention of its process definition: it is rejected without calling the API, which would answer
+     * {@code 404}. A plain {@code ku:} document uri is always sent to the API.
      *
      * @param documentUri Document URI to download, in {@code kuflow-file:} or {@code ku:} form.
-     * @throws IllegalArgumentException thrown if parameters fail the validation.
+     * @throws IllegalArgumentException thrown if parameters fail the validation, or if the document reference says that
+     * its content was deleted by the document retention.
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
      * @return the response.
