@@ -39,7 +39,7 @@
 
   <groupId>com.kuflow</groupId>
   <artifactId>kuflow-sdk</artifactId>
-  <version>3.22.2-SNAPSHOT</version>
+  <version>3.23.0</version>
   <packaging>pom</packaging>
 
   <name>KuFlow SDK</name>
