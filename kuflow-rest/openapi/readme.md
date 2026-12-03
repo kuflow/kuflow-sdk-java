@@ -47,6 +47,10 @@ use-extension:
 
 modelerfour:
   seal-single-value-enum-by-default: false
+  # Without it, a short word is kept as an acronym and glued to the next one (GREATER_THAN_OREQUAL_TO)
+  naming:
+    override:
+      or: Or
 ```
 
 ### Group operations using tag
