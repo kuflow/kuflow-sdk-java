@@ -34,8 +34,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * The assignment of a role of an Application, or of one of its business artifact definitions, to a principal. A
- * role with no principal comes once, without principalType.
+ * The assignment of a role of an Application, or of one of its business artifact definitions, to a principal.
  */
 @Fluent
 public final class ApplicationRbacEntry implements JsonSerializable<ApplicationRbacEntry> {
