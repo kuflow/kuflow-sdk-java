@@ -204,6 +204,20 @@ public final class KuFlowClientImpl {
     }
 
     /**
+     * The ApplicationOperationsImpl object to access its operations.
+     */
+    private final ApplicationOperationsImpl applicationOperations;
+
+    /**
+     * Gets the ApplicationOperationsImpl object to access its operations.
+     *
+     * @return the ApplicationOperationsImpl object.
+     */
+    public ApplicationOperationsImpl getApplicationOperations() {
+        return this.applicationOperations;
+    }
+
+    /**
      * The BusinessArtifactOperationsImpl object to access its operations.
      */
     private final BusinessArtifactOperationsImpl businessArtifactOperations;
@@ -302,6 +316,7 @@ public final class KuFlowClientImpl {
         this.processDefinitionOperations = new ProcessDefinitionOperationsImpl(this);
         this.processOperations = new ProcessOperationsImpl(this);
         this.processItemOperations = new ProcessItemOperationsImpl(this);
+        this.applicationOperations = new ApplicationOperationsImpl(this);
         this.businessArtifactOperations = new BusinessArtifactOperationsImpl(this);
         this.documentOperations = new DocumentOperationsImpl(this);
         this.workerOperations = new WorkerOperationsImpl(this);

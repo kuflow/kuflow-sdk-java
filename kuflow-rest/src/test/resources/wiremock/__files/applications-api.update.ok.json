@@ -1,0 +1,180 @@
+{
+  "createdBy": "1b2c3d4e-0000-4000-8000-0000000000f1",
+  "createdAt": "2026-12-01T10:00:00Z",
+  "lastModifiedBy": "1b2c3d4e-0000-4000-8000-0000000000f1",
+  "lastModifiedAt": "2026-12-03T09:00:00Z",
+  "id": "6c2d8e4f-1a3b-4c5d-8e9f-0a1b2c3d4e01",
+  "code": "billing",
+  "name": "Billing",
+  "description": "Invoices and credit notes",
+  "icon": "receipt",
+  "encrypted": false,
+  "tenantId": "00a9f1d4-3698-45a4-951c-66a468846aad",
+  "revision": "2b7d9f1a3c5e7a9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b",
+  "rbacEntries": [
+    {
+      "role": "APPLICATION_ADMINISTRATOR",
+      "principalType": "GROUP",
+      "principalId": "1b2c3d4e-0000-4000-8000-000000000001",
+      "groupCode": "OWNERS"
+    },
+    {
+      "role": "APPLICATION_ACCESS",
+      "principalType": "TENANT_USER",
+      "principalId": "1b2c3d4e-0000-4000-8000-000000000002",
+      "tenantUserEmail": "accounting@example.com"
+    }
+  ],
+  "businessArtifactDefinitions": [
+    {
+      "id": "7d3e9f50-2b4c-4d6e-9f0a-1b2c3d4e5f01",
+      "code": "invoice",
+      "name": "Invoices",
+      "description": "An invoice sent to a customer",
+      "icon": "file-invoice",
+      "valueDefinition": {
+        "type": "FORMIO",
+        "schema": {
+          "display": "form",
+          "components": [
+            {
+              "key": "amount",
+              "type": "number",
+              "label": "Amount",
+              "kuflowIndexed": true
+            }
+          ]
+        },
+        "sampleData": {
+          "amount": 120
+        },
+        "template": "{{amount}}"
+      },
+      "actionDefinitions": [
+        {
+          "id": "8e4f0a61-3c5d-4e7f-8a1b-2c3d4e5f6a01",
+          "type": "DOWNLOADABLE",
+          "code": "download_invoice",
+          "name": "Download the invoice",
+          "requireConfirmation": false,
+          "executionType": "INDIVIDUAL",
+          "batchExecutionMode": "PER_ARTIFACT",
+          "icon": "download",
+          "roles": [
+            "BUSINESS_ARTIFACT_READER"
+          ],
+          "downloadable": {
+            "taskQueue": "billing-queue",
+            "workflowType": "InvoicePdfWorkflow"
+          }
+        },
+        {
+          "id": "8e4f0a61-3c5d-4e7f-8a1b-2c3d4e5f6a02",
+          "type": "START_PROCESS",
+          "code": "approve_invoice",
+          "name": "Approve",
+          "requireConfirmation": true,
+          "confirmationDescription": "The invoice will be sent for approval",
+          "executionType": "BATCH",
+          "batchExecutionMode": "BULK",
+          "availabilityExpression": ".value.amount > 0",
+          "roles": [
+            "BUSINESS_ARTIFACT_UPDATER"
+          ],
+          "startProcess": {
+            "processDefinitionId": "5a0f6a3e-5a1b-4c4e-9a59-1e0b7c3a1d01",
+            "processDefinitionCode": "EXPENSES",
+            "metadataExpression": "{ amount: .value.amount }"
+          }
+        },
+        {
+          "id": "8e4f0a61-3c5d-4e7f-8a1b-2c3d4e5f6a03",
+          "type": "CREATE_BUSINESS_ARTIFACT",
+          "code": "create_credit_note",
+          "name": "Create a credit note",
+          "requireConfirmation": false,
+          "executionType": "INDIVIDUAL",
+          "batchExecutionMode": "PER_ARTIFACT",
+          "roles": [
+            "BUSINESS_ARTIFACT_UPDATER",
+            "BUSINESS_ARTIFACT_DELETER"
+          ],
+          "createBusinessArtifact": {
+            "businessArtifactDefinitionCode": "credit_note",
+            "dataExpression": "{ amount: -.value.amount }"
+          }
+        }
+      ],
+      "defaultFilter": [
+        {
+          "code": "amount",
+          "operation": "GREATER_THAN_OR_EQUAL_TO",
+          "values": [
+            "100"
+          ]
+        }
+      ],
+      "defaultSort": {
+        "code": "createdDate",
+        "direction": "DESC"
+      },
+      "rbacEntries": [
+        {
+          "role": "BUSINESS_ARTIFACT_READER",
+          "principalType": "EXPRESSION",
+          "expression": ".value.owner"
+        }
+      ]
+    },
+    {
+      "id": "7d3e9f50-2b4c-4d6e-9f0a-1b2c3d4e5f02",
+      "code": "credit_note",
+      "name": "Credit note",
+      "description": "A credit note of an invoice",
+      "valueDefinition": {
+        "type": "JSON_FORMS",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number"
+            }
+          }
+        },
+        "uiSchema": {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/amount"
+            }
+          ]
+        }
+      },
+      "actionDefinitions": [],
+      "defaultFilter": [],
+      "rbacEntries": []
+    },
+    {
+      "id": "7d3e9f50-2b4c-4d6e-9f0a-1b2c3d4e5f03",
+      "code": "receipt",
+      "name": "Receipt",
+      "description": "A receipt of a payment",
+      "valueDefinition": {
+        "type": "FORMIO",
+        "schema": {
+          "components": [
+            {
+              "key": "paidAt",
+              "type": "datetime",
+              "label": "Paid at"
+            }
+          ]
+        }
+      },
+      "actionDefinitions": [],
+      "defaultFilter": [],
+      "rbacEntries": []
+    }
+  ]
+}

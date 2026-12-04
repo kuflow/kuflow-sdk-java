@@ -27,6 +27,7 @@ import com.azure.core.annotation.ServiceClient;
 import com.azure.core.util.serializer.SerializerEncoding;
 import com.kuflow.rest.implementation.KuFlowClientImpl;
 import com.kuflow.rest.model.WebhookEvent;
+import com.kuflow.rest.operation.ApplicationOperations;
 import com.kuflow.rest.operation.AuthenticationOperations;
 import com.kuflow.rest.operation.BusinessArtifactOperations;
 import com.kuflow.rest.operation.DocumentOperations;
@@ -66,6 +67,8 @@ public class KuFlowRestClient {
 
     private final ProcessItemOperations processItemOperations;
 
+    private final ApplicationOperations applicationOperations;
+
     private final BusinessArtifactOperations businessArtifactOperations;
 
     private final DocumentOperations documentOperations;
@@ -87,6 +90,7 @@ public class KuFlowRestClient {
         this.processDefinitionOperations = new ProcessDefinitionOperations(client);
         this.processOperations = new ProcessOperations(client);
         this.processItemOperations = new ProcessItemOperations(client);
+        this.applicationOperations = new ApplicationOperations(client);
         this.businessArtifactOperations = new BusinessArtifactOperations(client);
         this.documentOperations = new DocumentOperations(client);
         this.workerOperations = new WorkerOperations(client);
@@ -121,6 +125,10 @@ public class KuFlowRestClient {
 
     public ProcessItemOperations getProcessItemOperations() {
         return this.processItemOperations;
+    }
+
+    public ApplicationOperations getApplicationOperations() {
+        return this.applicationOperations;
     }
 
     public BusinessArtifactOperations getBusinessArtifactOperations() {
