@@ -35,6 +35,8 @@ public class BusinessArtifactCreateRequest extends AbstractModel {
 
     private UUID tenantId;
 
+    private String applicationCode;
+
     private String businessArtifactDefinitionCode;
 
     private JsonValue data;
@@ -61,6 +63,18 @@ public class BusinessArtifactCreateRequest extends AbstractModel {
 
     public void setTenantId(UUID tenantId) {
         this.tenantId = tenantId;
+    }
+
+    /**
+     * The code of the application of the business artifact definition: required with {@code businessArtifactDefinitionCode},
+     * as a code is only unique in its application.
+     */
+    public String getApplicationCode() {
+        return this.applicationCode;
+    }
+
+    public void setApplicationCode(String applicationCode) {
+        this.applicationCode = applicationCode;
     }
 
     public String getBusinessArtifactDefinitionCode() {

@@ -141,6 +141,8 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
                 .withQueryParam("sort", equalTo("order2"))
                 .withQueryParam("tenantId", equalTo(tenantId1.toString()))
                 .withQueryParam("tenantId", equalTo(tenantId2.toString()))
+                .withQueryParam("applicationCode", equalTo("APP1"))
+                .withQueryParam("applicationCode", equalTo("APP2"))
                 .withQueryParam("businessArtifactDefinitionId", equalTo(businessArtifactDefinitionId1.toString()))
                 .withQueryParam("businessArtifactDefinitionId", equalTo(businessArtifactDefinitionId2.toString()))
                 .withQueryParam("businessArtifactDefinitionCode", equalTo("CODE1"))
@@ -155,6 +157,8 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
             .addSort("order2")
             .addTenantId(tenantId1)
             .addTenantId(tenantId2)
+            .addApplicationCode("APP1")
+            .addApplicationCode("APP2")
             .addBusinessArtifactDefinitionId(businessArtifactDefinitionId1)
             .addBusinessArtifactDefinitionId(businessArtifactDefinitionId2)
             .addBusinessArtifactDefinitionCode("CODE1")
@@ -254,6 +258,8 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
 
         assertThat(businessArtifact.getId()).isEqualTo(businessArtifactId);
         assertThat(businessArtifact.getTenantId()).isEqualTo(UUID.fromString("00a9f1d4-3698-45a4-951c-66a468846aad"));
+        assertThat(businessArtifact.getApplicationRef().getId()).isEqualTo(UUID.fromString("c1d2e3f4-5678-90ab-cdef-1234567890ab"));
+        assertThat(businessArtifact.getApplicationRef().getCode()).isEqualTo("APP_CODE");
         assertThat(businessArtifact.getBusinessArtifactDefinitionRef()).isNotNull();
         assertThat(businessArtifact.getBusinessArtifactDefinitionRef().getCode()).isEqualTo("ARTIFACT_DEF_CODE");
     }
@@ -336,6 +342,7 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
         givenThat(
             post("/v2024-06-14/business-artifacts")
                 .withRequestBody(matchingJsonPath("$.businessArtifactDefinitionCode", equalTo("ARTIFACT_DEF_CODE")))
+                .withRequestBody(matchingJsonPath("$.applicationCode", equalTo("APP_CODE")))
                 .withRequestBody(matchingJsonPath("$.tenantId", equalTo(tenantId.toString())))
                 .withRequestBody(matchingJsonPath("$.data.value.key", equalTo("value")))
                 .willReturn(ok().withHeader("Content-Type", "application/json").withBodyFile("business-artifacts-api.retrieve.ok.json"))
@@ -343,6 +350,7 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
 
         BusinessArtifactCreateParams businessArtifactCreateParams = new BusinessArtifactCreateParams()
             .setBusinessArtifactDefinitionCode("ARTIFACT_DEF_CODE")
+            .setApplicationCode("APP_CODE")
             .setTenantId(tenantId)
             .setData(new JsonValue().setValue(Map.of("key", "value")));
 
@@ -541,6 +549,7 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
                 .withRequestBody(matchingJsonPath("$.id", equalTo(feedItemId.toString())))
                 .withRequestBody(matchingJsonPath("$.type", equalTo("THREAD")))
                 .withRequestBody(matchingJsonPath("$.tenantId", equalTo(tenantId.toString())))
+                .withRequestBody(matchingJsonPath("$.applicationCode", equalTo("APP_CODE")))
                 .withRequestBody(matchingJsonPath("$.businessArtifactDefinitionCode", equalTo("ARTIFACT_DEF_CODE")))
                 .withRequestBody(matchingJsonPath("$.status", equalTo("RUNNING")))
                 .withRequestBody(matchingJsonPath("$.progress.completed", equalTo("3")))
@@ -557,6 +566,7 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
             .setId(feedItemId)
             .setType(BusinessArtifactFeedItemType.THREAD)
             .setTenantId(tenantId)
+            .setApplicationCode("APP_CODE")
             .setBusinessArtifactDefinitionCode("ARTIFACT_DEF_CODE")
             .setStatus(BusinessArtifactFeedItemStatus.RUNNING)
             .setProgress(new BusinessArtifactFeedItemProgress().setCompleted(3).setTotal(10))
@@ -632,6 +642,7 @@ public class BusinessArtifactOperationTest extends AbstractOperationTest {
 
         assertThat(businessArtifactFeedItem.getId()).isEqualTo(feedItemId);
         assertThat(businessArtifactFeedItem.getTenantId()).isEqualTo(UUID.fromString("00a9f1d4-3698-45a4-951c-66a468846aad"));
+        assertThat(businessArtifactFeedItem.getApplicationRef().getCode()).isEqualTo("APP_CODE");
         assertThat(businessArtifactFeedItem.getBusinessArtifactDefinitionRef().getCode()).isEqualTo("ARTIFACT_DEF_CODE");
         assertThat(businessArtifactFeedItem.getStatus()).isEqualTo(BusinessArtifactFeedItemStatus.RUNNING);
         assertThat(businessArtifactFeedItem.getProgress().getCompleted()).isEqualTo(3);

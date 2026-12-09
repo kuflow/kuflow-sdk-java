@@ -34,8 +34,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Params to create a Business Artifact. Either `businessArtifactDefinitionId` or
- * `businessArtifactDefinitionCode` (with `tenantId`) must be provided.
+ * Params to create a Business Artifact. Either `businessArtifactDefinitionId`, or `businessArtifactDefinitionCode`
+ * with `tenantId` and `applicationCode`, must be provided: a code is only unique in its application, and it is
+ * looked up in that one. With `businessArtifactDefinitionId`, the other three are ignored.
  */
 @Fluent
 public final class BusinessArtifactCreateParams implements JsonSerializable<BusinessArtifactCreateParams> {
@@ -57,6 +58,12 @@ public final class BusinessArtifactCreateParams implements JsonSerializable<Busi
      */
     @Generated
     private UUID tenantId;
+
+    /*
+     * The code of the application of the Business Artifact Definition.
+     */
+    @Generated
+    private String applicationCode;
 
     /*
      * The businessArtifactDefinitionCode property.
@@ -143,6 +150,28 @@ public final class BusinessArtifactCreateParams implements JsonSerializable<Busi
     }
 
     /**
+     * Get the applicationCode property: The code of the application of the Business Artifact Definition.
+     *
+     * @return the applicationCode value.
+     */
+    @Generated
+    public String getApplicationCode() {
+        return this.applicationCode;
+    }
+
+    /**
+     * Set the applicationCode property: The code of the application of the Business Artifact Definition.
+     *
+     * @param applicationCode the applicationCode value to set.
+     * @return the BusinessArtifactCreateParams object itself.
+     */
+    @Generated
+    public BusinessArtifactCreateParams setApplicationCode(String applicationCode) {
+        this.applicationCode = applicationCode;
+        return this;
+    }
+
+    /**
      * Get the businessArtifactDefinitionCode property: The businessArtifactDefinitionCode property.
      *
      * @return the businessArtifactDefinitionCode value.
@@ -196,6 +225,7 @@ public final class BusinessArtifactCreateParams implements JsonSerializable<Busi
         jsonWriter.writeStringField("id", Objects.toString(this.id, null));
         jsonWriter.writeStringField("businessArtifactDefinitionId", Objects.toString(this.businessArtifactDefinitionId, null));
         jsonWriter.writeStringField("tenantId", Objects.toString(this.tenantId, null));
+        jsonWriter.writeStringField("applicationCode", this.applicationCode);
         jsonWriter.writeStringField("businessArtifactDefinitionCode", this.businessArtifactDefinitionCode);
         jsonWriter.writeJsonField("data", this.data);
         return jsonWriter.writeEndObject();
@@ -229,6 +259,8 @@ public final class BusinessArtifactCreateParams implements JsonSerializable<Busi
                     deserializedBusinessArtifactCreateParams.tenantId = reader.getNullable(nonNullReader ->
                         UUID.fromString(nonNullReader.getString())
                     );
+                } else if ("applicationCode".equals(fieldName)) {
+                    deserializedBusinessArtifactCreateParams.applicationCode = reader.getString();
                 } else if ("businessArtifactDefinitionCode".equals(fieldName)) {
                     deserializedBusinessArtifactCreateParams.businessArtifactDefinitionCode = reader.getString();
                 } else if ("data".equals(fieldName)) {

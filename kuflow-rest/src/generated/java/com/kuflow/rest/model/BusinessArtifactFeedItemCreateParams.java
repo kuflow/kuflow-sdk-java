@@ -34,9 +34,10 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Params to create a Business Artifact Feed Item. Either `businessArtifactDefinitionId` or
- * `businessArtifactDefinitionCode` (with `tenantId`) must be provided. The populated sub-field (`thread`,
- * `message`) is dictated by `type`.
+ * Params to create a Business Artifact Feed Item. Either `businessArtifactDefinitionId`, or
+ * `businessArtifactDefinitionCode` with `tenantId` and `applicationCode`, must be provided: a code is only unique
+ * in its application, and it is looked up in that one. With `businessArtifactDefinitionId`, the other three are
+ * ignored. The populated sub-field (`thread`, `message`) is dictated by `type`.
  */
 @Fluent
 public final class BusinessArtifactFeedItemCreateParams implements JsonSerializable<BusinessArtifactFeedItemCreateParams> {
@@ -64,6 +65,12 @@ public final class BusinessArtifactFeedItemCreateParams implements JsonSerializa
      */
     @Generated
     private UUID businessArtifactDefinitionId;
+
+    /*
+     * The code of the application of the Business Artifact Definition.
+     */
+    @Generated
+    private String applicationCode;
 
     /*
      * The businessArtifactDefinitionCode property.
@@ -196,6 +203,28 @@ public final class BusinessArtifactFeedItemCreateParams implements JsonSerializa
     @Generated
     public BusinessArtifactFeedItemCreateParams setBusinessArtifactDefinitionId(UUID businessArtifactDefinitionId) {
         this.businessArtifactDefinitionId = businessArtifactDefinitionId;
+        return this;
+    }
+
+    /**
+     * Get the applicationCode property: The code of the application of the Business Artifact Definition.
+     *
+     * @return the applicationCode value.
+     */
+    @Generated
+    public String getApplicationCode() {
+        return this.applicationCode;
+    }
+
+    /**
+     * Set the applicationCode property: The code of the application of the Business Artifact Definition.
+     *
+     * @param applicationCode the applicationCode value to set.
+     * @return the BusinessArtifactFeedItemCreateParams object itself.
+     */
+    @Generated
+    public BusinessArtifactFeedItemCreateParams setApplicationCode(String applicationCode) {
+        this.applicationCode = applicationCode;
         return this;
     }
 
@@ -354,6 +383,7 @@ public final class BusinessArtifactFeedItemCreateParams implements JsonSerializa
         jsonWriter.writeStringField("id", Objects.toString(this.id, null));
         jsonWriter.writeStringField("tenantId", Objects.toString(this.tenantId, null));
         jsonWriter.writeStringField("businessArtifactDefinitionId", Objects.toString(this.businessArtifactDefinitionId, null));
+        jsonWriter.writeStringField("applicationCode", this.applicationCode);
         jsonWriter.writeStringField("businessArtifactDefinitionCode", this.businessArtifactDefinitionCode);
         jsonWriter.writeStringField("businessArtifactFeedItemThreadId", Objects.toString(this.businessArtifactFeedItemThreadId, null));
         jsonWriter.writeStringField("status", this.status == null ? null : this.status.toString());
@@ -395,6 +425,8 @@ public final class BusinessArtifactFeedItemCreateParams implements JsonSerializa
                     deserializedBusinessArtifactFeedItemCreateParams.businessArtifactDefinitionId = reader.getNullable(nonNullReader ->
                         UUID.fromString(nonNullReader.getString())
                     );
+                } else if ("applicationCode".equals(fieldName)) {
+                    deserializedBusinessArtifactFeedItemCreateParams.applicationCode = reader.getString();
                 } else if ("businessArtifactDefinitionCode".equals(fieldName)) {
                     deserializedBusinessArtifactFeedItemCreateParams.businessArtifactDefinitionCode = reader.getString();
                 } else if ("businessArtifactFeedItemThreadId".equals(fieldName)) {

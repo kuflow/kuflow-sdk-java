@@ -82,6 +82,14 @@ public class KuFlowActivitiesValidation {
                 ACTIVITIES_VALIDATION_FAILURE.getType()
             );
         }
+
+        // A code is only unique in its application
+        if (request.getBusinessArtifactDefinitionCode() != null && request.getApplicationCode() == null) {
+            throw ApplicationFailure.newNonRetryableFailure(
+                "'applicationCode' is required when using 'businessArtifactDefinitionCode'",
+                ACTIVITIES_VALIDATION_FAILURE.getType()
+            );
+        }
     }
 
     public static void validateBusinessArtifactDeleteRequest(BusinessArtifactDeleteRequest request) {
@@ -195,6 +203,14 @@ public class KuFlowActivitiesValidation {
         if (request.getBusinessArtifactDefinitionCode() != null && request.getTenantId() == null) {
             throw ApplicationFailure.newNonRetryableFailure(
                 "'tenantId' is required when using 'businessArtifactDefinitionCode'",
+                ACTIVITIES_VALIDATION_FAILURE.getType()
+            );
+        }
+
+        // A code is only unique in its application
+        if (request.getBusinessArtifactDefinitionCode() != null && request.getApplicationCode() == null) {
+            throw ApplicationFailure.newNonRetryableFailure(
+                "'applicationCode' is required when using 'businessArtifactDefinitionCode'",
                 ACTIVITIES_VALIDATION_FAILURE.getType()
             );
         }

@@ -90,6 +90,7 @@ public class BusinessArtifactOperations {
         Integer page = options.getPage();
         List<String> sort = !options.getSorts().isEmpty() ? options.getSorts() : null;
         List<UUID> tenantId = !options.getTenantIds().isEmpty() ? options.getTenantIds() : null;
+        List<String> applicationCode = !options.getApplicationCodes().isEmpty() ? options.getApplicationCodes() : null;
         List<UUID> businessArtifactDefinitionId = !options.getBusinessArtifactDefinitionIds().isEmpty()
             ? options.getBusinessArtifactDefinitionIds()
             : null;
@@ -104,6 +105,7 @@ public class BusinessArtifactOperations {
             page,
             sort,
             tenantId,
+            applicationCode,
             businessArtifactDefinitionId,
             businessArtifactDefinitionCode,
             value,
