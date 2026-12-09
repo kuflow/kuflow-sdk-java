@@ -786,6 +786,7 @@ public class KuFlowActivitiesImplTest {
             .setPage(2)
             .setSort("createdAt,desc")
             .setTenantId(ID_1)
+            .setApplicationCode("APP_CODE")
             .setBusinessArtifactDefinitionId(ID_2)
             .setBusinessArtifactDefinitionCode("BAD_CODE")
             .setValues(List.of("code eq value"))
@@ -800,6 +801,7 @@ public class KuFlowActivitiesImplTest {
         assertThat(options.getPage()).isEqualTo(2);
         assertThat(options.getSorts()).containsExactly("createdAt,desc");
         assertThat(options.getTenantIds()).containsExactly(ID_1);
+        assertThat(options.getApplicationCodes()).containsExactly("APP_CODE");
         assertThat(options.getBusinessArtifactDefinitionIds()).containsExactly(ID_2);
         assertThat(options.getBusinessArtifactDefinitionCodes()).containsExactly("BAD_CODE");
         assertThat(options.getValues()).containsExactly("code eq value");
@@ -818,6 +820,7 @@ public class KuFlowActivitiesImplTest {
                 r.setId(ID_1);
                 r.setBusinessArtifactDefinitionId(ID_2);
                 r.setTenantId(ID_3);
+                r.setApplicationCode("APP_CODE");
                 r.setBusinessArtifactDefinitionCode("BAD_CODE");
                 r.setData(JSON_VALUE);
             })
@@ -829,6 +832,7 @@ public class KuFlowActivitiesImplTest {
         assertThat(params.getId()).isEqualTo(ID_1);
         assertThat(params.getBusinessArtifactDefinitionId()).isEqualTo(ID_2);
         assertThat(params.getTenantId()).isEqualTo(ID_3);
+        assertThat(params.getApplicationCode()).isEqualTo("APP_CODE");
         assertThat(params.getBusinessArtifactDefinitionCode()).isEqualTo("BAD_CODE");
         assertThat(params.getData()).isSameAs(JSON_VALUE);
         assertThat(response.getBusinessArtifact()).isSameAs(businessArtifact);
@@ -1037,6 +1041,7 @@ public class KuFlowActivitiesImplTest {
                 r.setType(BusinessArtifactFeedItemType.MESSAGE);
                 r.setTenantId(ID_2);
                 r.setBusinessArtifactDefinitionId(ID_3);
+                r.setApplicationCode("APP_CODE");
                 r.setBusinessArtifactDefinitionCode("BAD_CODE");
                 r.setBusinessArtifactFeedItemThreadId(ID_4);
                 r.setStatus(BusinessArtifactFeedItemStatus.RUNNING);
@@ -1052,6 +1057,7 @@ public class KuFlowActivitiesImplTest {
         assertThat(params.getType()).isEqualTo(BusinessArtifactFeedItemType.MESSAGE);
         assertThat(params.getTenantId()).isEqualTo(ID_2);
         assertThat(params.getBusinessArtifactDefinitionId()).isEqualTo(ID_3);
+        assertThat(params.getApplicationCode()).isEqualTo("APP_CODE");
         assertThat(params.getBusinessArtifactDefinitionCode()).isEqualTo("BAD_CODE");
         assertThat(params.getBusinessArtifactFeedItemThreadId()).isEqualTo(ID_4);
         assertThat(params.getStatus()).isEqualTo(BusinessArtifactFeedItemStatus.RUNNING);
@@ -1477,6 +1483,18 @@ public class KuFlowActivitiesImplTest {
                 "'tenantId' is required when using 'businessArtifactDefinitionCode'"
             ),
             invalid(
+                "createBusinessArtifact with definition code without application",
+                a ->
+                    a.createBusinessArtifact(
+                        with(new BusinessArtifactCreateRequest(), r -> {
+                            r.setTenantId(ID_1);
+                            r.setBusinessArtifactDefinitionCode("BAD_CODE");
+                            r.setData(JSON_VALUE);
+                        })
+                    ),
+                "'applicationCode' is required when using 'businessArtifactDefinitionCode'"
+            ),
+            invalid(
                 "retrieveBusinessArtifact without businessArtifactId",
                 a -> a.retrieveBusinessArtifact(new BusinessArtifactRetrieveRequest()),
                 "'businessArtifactId' is required"
@@ -1629,6 +1647,20 @@ public class KuFlowActivitiesImplTest {
                         })
                     ),
                 "'tenantId' is required when using 'businessArtifactDefinitionCode'"
+            ),
+            invalid(
+                "createBusinessArtifactFeedItem with definition code without application",
+                a ->
+                    a.createBusinessArtifactFeedItem(
+                        with(new BusinessArtifactFeedItemCreateRequest(), r -> {
+                            r.setId(ID_1);
+                            r.setType(BusinessArtifactFeedItemType.MESSAGE);
+                            r.setTenantId(ID_2);
+                            r.setBusinessArtifactDefinitionCode("BAD_CODE");
+                            r.setMessage(new BusinessArtifactFeedItemMessageParams().setText("A message"));
+                        })
+                    ),
+                "'applicationCode' is required when using 'businessArtifactDefinitionCode'"
             ),
             invalid(
                 "createBusinessArtifactFeedItem thread without thread",

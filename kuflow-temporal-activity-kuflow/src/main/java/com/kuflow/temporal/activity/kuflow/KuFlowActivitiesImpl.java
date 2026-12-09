@@ -730,6 +730,7 @@ public class KuFlowActivitiesImpl implements KuFlowActivities {
                 .setPage(request.getPage())
                 .setSorts(request.getSorts())
                 .setTenantIds(request.getTenantIds())
+                .setApplicationCodes(request.getApplicationCodes())
                 .setBusinessArtifactDefinitionIds(request.getBusinessArtifactDefinitionIds())
                 .setBusinessArtifactDefinitionCodes(request.getBusinessArtifactDefinitionCodes())
                 .setValues(request.getValues())
@@ -756,6 +757,7 @@ public class KuFlowActivitiesImpl implements KuFlowActivities {
                 .setId(request.getId())
                 .setBusinessArtifactDefinitionId(request.getBusinessArtifactDefinitionId())
                 .setTenantId(request.getTenantId())
+                .setApplicationCode(request.getApplicationCode())
                 .setBusinessArtifactDefinitionCode(request.getBusinessArtifactDefinitionCode())
                 .setData(request.getData());
 
@@ -974,6 +976,7 @@ public class KuFlowActivitiesImpl implements KuFlowActivities {
                 .setType(request.getType())
                 .setTenantId(request.getTenantId())
                 .setBusinessArtifactDefinitionId(request.getBusinessArtifactDefinitionId())
+                .setApplicationCode(request.getApplicationCode())
                 .setBusinessArtifactDefinitionCode(request.getBusinessArtifactDefinitionCode())
                 .setBusinessArtifactFeedItemThreadId(request.getBusinessArtifactFeedItemThreadId())
                 .setStatus(request.getStatus())

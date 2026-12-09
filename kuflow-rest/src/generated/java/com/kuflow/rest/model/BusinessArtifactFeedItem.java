@@ -61,6 +61,12 @@ public final class BusinessArtifactFeedItem extends AbstractAudited {
     private UUID tenantId;
 
     /*
+     * The applicationRef property.
+     */
+    @Generated
+    private ApplicationRef applicationRef;
+
+    /*
      * The businessArtifactDefinitionRef property.
      */
     @Generated
@@ -178,6 +184,28 @@ public final class BusinessArtifactFeedItem extends AbstractAudited {
     @Generated
     public BusinessArtifactFeedItem setTenantId(UUID tenantId) {
         this.tenantId = tenantId;
+        return this;
+    }
+
+    /**
+     * Get the applicationRef property: The applicationRef property.
+     *
+     * @return the applicationRef value.
+     */
+    @Generated
+    public ApplicationRef getApplicationRef() {
+        return this.applicationRef;
+    }
+
+    /**
+     * Set the applicationRef property: The applicationRef property.
+     *
+     * @param applicationRef the applicationRef value to set.
+     * @return the BusinessArtifactFeedItem object itself.
+     */
+    @Generated
+    public BusinessArtifactFeedItem setApplicationRef(ApplicationRef applicationRef) {
+        this.applicationRef = applicationRef;
         return this;
     }
 
@@ -421,6 +449,7 @@ public final class BusinessArtifactFeedItem extends AbstractAudited {
         jsonWriter.writeStringField("id", Objects.toString(this.id, null));
         jsonWriter.writeStringField("type", this.type == null ? null : this.type.toString());
         jsonWriter.writeStringField("tenantId", Objects.toString(this.tenantId, null));
+        jsonWriter.writeJsonField("applicationRef", this.applicationRef);
         jsonWriter.writeJsonField("businessArtifactDefinitionRef", this.businessArtifactDefinitionRef);
         jsonWriter.writeStringField("businessArtifactFeedItemThreadId", Objects.toString(this.businessArtifactFeedItemThreadId, null));
         jsonWriter.writeStringField("status", this.status == null ? null : this.status.toString());
@@ -481,6 +510,8 @@ public final class BusinessArtifactFeedItem extends AbstractAudited {
                     deserializedBusinessArtifactFeedItem.tenantId = reader.getNullable(nonNullReader ->
                         UUID.fromString(nonNullReader.getString())
                     );
+                } else if ("applicationRef".equals(fieldName)) {
+                    deserializedBusinessArtifactFeedItem.applicationRef = ApplicationRef.fromJson(reader);
                 } else if ("businessArtifactDefinitionRef".equals(fieldName)) {
                     deserializedBusinessArtifactFeedItem.businessArtifactDefinitionRef = BusinessArtifactDefinitionRef.fromJson(reader);
                 } else if ("businessArtifactFeedItemThreadId".equals(fieldName)) {

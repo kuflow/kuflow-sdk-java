@@ -60,6 +60,12 @@ public final class BusinessArtifact extends AbstractDeleted {
     private UUID tenantId;
 
     /*
+     * The applicationRef property.
+     */
+    @Generated
+    private ApplicationRef applicationRef;
+
+    /*
      * The businessArtifactDefinitionRef property.
      */
     @Generated
@@ -140,6 +146,28 @@ public final class BusinessArtifact extends AbstractDeleted {
     @Generated
     public BusinessArtifact setTenantId(UUID tenantId) {
         this.tenantId = tenantId;
+        return this;
+    }
+
+    /**
+     * Get the applicationRef property: The applicationRef property.
+     *
+     * @return the applicationRef value.
+     */
+    @Generated
+    public ApplicationRef getApplicationRef() {
+        return this.applicationRef;
+    }
+
+    /**
+     * Set the applicationRef property: The applicationRef property.
+     *
+     * @param applicationRef the applicationRef value to set.
+     * @return the BusinessArtifact object itself.
+     */
+    @Generated
+    public BusinessArtifact setApplicationRef(ApplicationRef applicationRef) {
+        this.applicationRef = applicationRef;
         return this;
     }
 
@@ -271,6 +299,7 @@ public final class BusinessArtifact extends AbstractDeleted {
         );
         jsonWriter.writeStringField("id", Objects.toString(this.id, null));
         jsonWriter.writeStringField("tenantId", Objects.toString(this.tenantId, null));
+        jsonWriter.writeJsonField("applicationRef", this.applicationRef);
         jsonWriter.writeJsonField("businessArtifactDefinitionRef", this.businessArtifactDefinitionRef);
         jsonWriter.writeStringField("uri", this.uri);
         jsonWriter.writeJsonField("data", this.data);
@@ -322,6 +351,8 @@ public final class BusinessArtifact extends AbstractDeleted {
                     deserializedBusinessArtifact.id = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
                 } else if ("tenantId".equals(fieldName)) {
                     deserializedBusinessArtifact.tenantId = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
+                } else if ("applicationRef".equals(fieldName)) {
+                    deserializedBusinessArtifact.applicationRef = ApplicationRef.fromJson(reader);
                 } else if ("businessArtifactDefinitionRef".equals(fieldName)) {
                     deserializedBusinessArtifact.businessArtifactDefinitionRef = BusinessArtifactDefinitionRef.fromJson(reader);
                 } else if ("uri".equals(fieldName)) {

@@ -111,6 +111,7 @@ public final class BusinessArtifactOperationsImpl {
             @QueryParam("page") Integer page,
             @QueryParam(value = "sort", multipleQueryParams = true) List<String> sort,
             @QueryParam(value = "tenantId", multipleQueryParams = true) List<String> tenantId,
+            @QueryParam(value = "applicationCode", multipleQueryParams = true) List<String> applicationCode,
             @QueryParam(value = "businessArtifactDefinitionId", multipleQueryParams = true) List<String> businessArtifactDefinitionId,
             @QueryParam(value = "businessArtifactDefinitionCode", multipleQueryParams = true) List<String> businessArtifactDefinitionCode,
             @QueryParam(value = "value", multipleQueryParams = true) List<String> value,
@@ -128,6 +129,7 @@ public final class BusinessArtifactOperationsImpl {
             @QueryParam("page") Integer page,
             @QueryParam(value = "sort", multipleQueryParams = true) List<String> sort,
             @QueryParam(value = "tenantId", multipleQueryParams = true) List<String> tenantId,
+            @QueryParam(value = "applicationCode", multipleQueryParams = true) List<String> applicationCode,
             @QueryParam(value = "businessArtifactDefinitionId", multipleQueryParams = true) List<String> businessArtifactDefinitionId,
             @QueryParam(value = "businessArtifactDefinitionCode", multipleQueryParams = true) List<String> businessArtifactDefinitionCode,
             @QueryParam(value = "value", multipleQueryParams = true) List<String> value,
@@ -516,19 +518,26 @@ public final class BusinessArtifactOperationsImpl {
      *
      * Please refer to the method description for supported properties.
      * @param tenantId Filter by tenantId.
+     * @param applicationCode Filter by application codes.
      * @param businessArtifactDefinitionId Filter by an array of business artifact definition ids.
-     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes.
+     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes. A code is only
+     * unique in its application: with
+     * `applicationCode`, only the definitions of those applications match.
      * @param value Filter by indexed field values. Each value is an expression with the format
      * `fieldCode operation value1 value2...` (space-separated).
      *
      * Supported operations: `eq`, `le`, `ge`, `between`, `contains`, `in`.
+     *
+     * It needs exactly one Business Artifact Definition: one `businessArtifactDefinitionId`, or one
+     * `businessArtifactDefinitionCode` that names only one definition. When several applications use that code,
+     * `applicationCode` says which.
      * @param deleted Soft-deleted Business Artifacts filtering mode; when omitted, `EXCLUDE` applies. With `INCLUDE` or
      * `ONLY`,
      * deleted Business Artifacts are returned with their `deletedAt` and `deletedBy` fields set. They are only
      * returned when the request identifies exactly one Business Artifact Definition — by exactly one
      * `businessArtifactDefinitionId`, or by exactly one `businessArtifactDefinitionCode` together with exactly one
-     * `tenantId` (codes are unique per tenant) — and the credentials can archive or supervise its Business
-     * Artifacts; otherwise they are silently left out.
+     * `tenantId` and exactly one `applicationCode` (a code is only unique in its application) — and the
+     * credentials can archive or supervise its Business Artifacts; otherwise they are silently left out.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
@@ -540,6 +549,7 @@ public final class BusinessArtifactOperationsImpl {
         Integer page,
         List<String> sort,
         List<UUID> tenantId,
+        List<String> applicationCode,
         List<UUID> businessArtifactDefinitionId,
         List<String> businessArtifactDefinitionCode,
         List<String> value,
@@ -551,6 +561,7 @@ public final class BusinessArtifactOperationsImpl {
                 page,
                 sort,
                 tenantId,
+                applicationCode,
                 businessArtifactDefinitionId,
                 businessArtifactDefinitionCode,
                 value,
@@ -575,19 +586,26 @@ public final class BusinessArtifactOperationsImpl {
      *
      * Please refer to the method description for supported properties.
      * @param tenantId Filter by tenantId.
+     * @param applicationCode Filter by application codes.
      * @param businessArtifactDefinitionId Filter by an array of business artifact definition ids.
-     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes.
+     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes. A code is only
+     * unique in its application: with
+     * `applicationCode`, only the definitions of those applications match.
      * @param value Filter by indexed field values. Each value is an expression with the format
      * `fieldCode operation value1 value2...` (space-separated).
      *
      * Supported operations: `eq`, `le`, `ge`, `between`, `contains`, `in`.
+     *
+     * It needs exactly one Business Artifact Definition: one `businessArtifactDefinitionId`, or one
+     * `businessArtifactDefinitionCode` that names only one definition. When several applications use that code,
+     * `applicationCode` says which.
      * @param deleted Soft-deleted Business Artifacts filtering mode; when omitted, `EXCLUDE` applies. With `INCLUDE` or
      * `ONLY`,
      * deleted Business Artifacts are returned with their `deletedAt` and `deletedBy` fields set. They are only
      * returned when the request identifies exactly one Business Artifact Definition — by exactly one
      * `businessArtifactDefinitionId`, or by exactly one `businessArtifactDefinitionCode` together with exactly one
-     * `tenantId` (codes are unique per tenant) — and the credentials can archive or supervise its Business
-     * Artifacts; otherwise they are silently left out.
+     * `tenantId` and exactly one `applicationCode` (a code is only unique in its application) — and the
+     * credentials can archive or supervise its Business Artifacts; otherwise they are silently left out.
      * @param context The context to associate with this operation.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
      * @throws DefaultErrorException thrown if the request is rejected by server.
@@ -600,6 +618,7 @@ public final class BusinessArtifactOperationsImpl {
         Integer page,
         List<String> sort,
         List<UUID> tenantId,
+        List<String> applicationCode,
         List<UUID> businessArtifactDefinitionId,
         List<String> businessArtifactDefinitionCode,
         List<String> value,
@@ -618,6 +637,13 @@ public final class BusinessArtifactOperationsImpl {
             tenantId == null
                 ? new ArrayList<>()
                 : tenantId
+                      .stream()
+                      .map(item -> Objects.toString(item, ""))
+                      .collect(Collectors.toList());
+        List<String> applicationCodeConverted =
+            applicationCode == null
+                ? new ArrayList<>()
+                : applicationCode
                       .stream()
                       .map(item -> Objects.toString(item, ""))
                       .collect(Collectors.toList());
@@ -648,6 +674,7 @@ public final class BusinessArtifactOperationsImpl {
             page,
             sortConverted,
             tenantIdConverted,
+            applicationCodeConverted,
             businessArtifactDefinitionIdConverted,
             businessArtifactDefinitionCodeConverted,
             valueConverted,
@@ -672,19 +699,26 @@ public final class BusinessArtifactOperationsImpl {
      *
      * Please refer to the method description for supported properties.
      * @param tenantId Filter by tenantId.
+     * @param applicationCode Filter by application codes.
      * @param businessArtifactDefinitionId Filter by an array of business artifact definition ids.
-     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes.
+     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes. A code is only
+     * unique in its application: with
+     * `applicationCode`, only the definitions of those applications match.
      * @param value Filter by indexed field values. Each value is an expression with the format
      * `fieldCode operation value1 value2...` (space-separated).
      *
      * Supported operations: `eq`, `le`, `ge`, `between`, `contains`, `in`.
+     *
+     * It needs exactly one Business Artifact Definition: one `businessArtifactDefinitionId`, or one
+     * `businessArtifactDefinitionCode` that names only one definition. When several applications use that code,
+     * `applicationCode` says which.
      * @param deleted Soft-deleted Business Artifacts filtering mode; when omitted, `EXCLUDE` applies. With `INCLUDE` or
      * `ONLY`,
      * deleted Business Artifacts are returned with their `deletedAt` and `deletedBy` fields set. They are only
      * returned when the request identifies exactly one Business Artifact Definition — by exactly one
      * `businessArtifactDefinitionId`, or by exactly one `businessArtifactDefinitionCode` together with exactly one
-     * `tenantId` (codes are unique per tenant) — and the credentials can archive or supervise its Business
-     * Artifacts; otherwise they are silently left out.
+     * `tenantId` and exactly one `applicationCode` (a code is only unique in its application) — and the
+     * credentials can archive or supervise its Business Artifacts; otherwise they are silently left out.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
@@ -696,6 +730,7 @@ public final class BusinessArtifactOperationsImpl {
         Integer page,
         List<String> sort,
         List<UUID> tenantId,
+        List<String> applicationCode,
         List<UUID> businessArtifactDefinitionId,
         List<String> businessArtifactDefinitionCode,
         List<String> value,
@@ -706,6 +741,7 @@ public final class BusinessArtifactOperationsImpl {
             page,
             sort,
             tenantId,
+            applicationCode,
             businessArtifactDefinitionId,
             businessArtifactDefinitionCode,
             value,
@@ -730,6 +766,7 @@ public final class BusinessArtifactOperationsImpl {
         final Integer page = null;
         final List<String> sort = null;
         final List<UUID> tenantId = null;
+        final List<String> applicationCode = null;
         final List<UUID> businessArtifactDefinitionId = null;
         final List<String> businessArtifactDefinitionCode = null;
         final List<String> value = null;
@@ -739,6 +776,7 @@ public final class BusinessArtifactOperationsImpl {
             page,
             sort,
             tenantId,
+            applicationCode,
             businessArtifactDefinitionId,
             businessArtifactDefinitionCode,
             value,
@@ -761,19 +799,26 @@ public final class BusinessArtifactOperationsImpl {
      *
      * Please refer to the method description for supported properties.
      * @param tenantId Filter by tenantId.
+     * @param applicationCode Filter by application codes.
      * @param businessArtifactDefinitionId Filter by an array of business artifact definition ids.
-     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes.
+     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes. A code is only
+     * unique in its application: with
+     * `applicationCode`, only the definitions of those applications match.
      * @param value Filter by indexed field values. Each value is an expression with the format
      * `fieldCode operation value1 value2...` (space-separated).
      *
      * Supported operations: `eq`, `le`, `ge`, `between`, `contains`, `in`.
+     *
+     * It needs exactly one Business Artifact Definition: one `businessArtifactDefinitionId`, or one
+     * `businessArtifactDefinitionCode` that names only one definition. When several applications use that code,
+     * `applicationCode` says which.
      * @param deleted Soft-deleted Business Artifacts filtering mode; when omitted, `EXCLUDE` applies. With `INCLUDE` or
      * `ONLY`,
      * deleted Business Artifacts are returned with their `deletedAt` and `deletedBy` fields set. They are only
      * returned when the request identifies exactly one Business Artifact Definition — by exactly one
      * `businessArtifactDefinitionId`, or by exactly one `businessArtifactDefinitionCode` together with exactly one
-     * `tenantId` (codes are unique per tenant) — and the credentials can archive or supervise its Business
-     * Artifacts; otherwise they are silently left out.
+     * `tenantId` and exactly one `applicationCode` (a code is only unique in its application) — and the
+     * credentials can archive or supervise its Business Artifacts; otherwise they are silently left out.
      * @param context The context to associate with this operation.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
      * @throws DefaultErrorException thrown if the request is rejected by server.
@@ -786,6 +831,7 @@ public final class BusinessArtifactOperationsImpl {
         Integer page,
         List<String> sort,
         List<UUID> tenantId,
+        List<String> applicationCode,
         List<UUID> businessArtifactDefinitionId,
         List<String> businessArtifactDefinitionCode,
         List<String> value,
@@ -797,6 +843,7 @@ public final class BusinessArtifactOperationsImpl {
             page,
             sort,
             tenantId,
+            applicationCode,
             businessArtifactDefinitionId,
             businessArtifactDefinitionCode,
             value,
@@ -820,19 +867,26 @@ public final class BusinessArtifactOperationsImpl {
      *
      * Please refer to the method description for supported properties.
      * @param tenantId Filter by tenantId.
+     * @param applicationCode Filter by application codes.
      * @param businessArtifactDefinitionId Filter by an array of business artifact definition ids.
-     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes.
+     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes. A code is only
+     * unique in its application: with
+     * `applicationCode`, only the definitions of those applications match.
      * @param value Filter by indexed field values. Each value is an expression with the format
      * `fieldCode operation value1 value2...` (space-separated).
      *
      * Supported operations: `eq`, `le`, `ge`, `between`, `contains`, `in`.
+     *
+     * It needs exactly one Business Artifact Definition: one `businessArtifactDefinitionId`, or one
+     * `businessArtifactDefinitionCode` that names only one definition. When several applications use that code,
+     * `applicationCode` says which.
      * @param deleted Soft-deleted Business Artifacts filtering mode; when omitted, `EXCLUDE` applies. With `INCLUDE` or
      * `ONLY`,
      * deleted Business Artifacts are returned with their `deletedAt` and `deletedBy` fields set. They are only
      * returned when the request identifies exactly one Business Artifact Definition — by exactly one
      * `businessArtifactDefinitionId`, or by exactly one `businessArtifactDefinitionCode` together with exactly one
-     * `tenantId` (codes are unique per tenant) — and the credentials can archive or supervise its Business
-     * Artifacts; otherwise they are silently left out.
+     * `tenantId` and exactly one `applicationCode` (a code is only unique in its application) — and the
+     * credentials can archive or supervise its Business Artifacts; otherwise they are silently left out.
      * @param context The context to associate with this operation.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
      * @throws DefaultErrorException thrown if the request is rejected by server.
@@ -845,6 +899,7 @@ public final class BusinessArtifactOperationsImpl {
         Integer page,
         List<String> sort,
         List<UUID> tenantId,
+        List<String> applicationCode,
         List<UUID> businessArtifactDefinitionId,
         List<String> businessArtifactDefinitionCode,
         List<String> value,
@@ -863,6 +918,13 @@ public final class BusinessArtifactOperationsImpl {
             tenantId == null
                 ? new ArrayList<>()
                 : tenantId
+                      .stream()
+                      .map(item -> Objects.toString(item, ""))
+                      .collect(Collectors.toList());
+        List<String> applicationCodeConverted =
+            applicationCode == null
+                ? new ArrayList<>()
+                : applicationCode
                       .stream()
                       .map(item -> Objects.toString(item, ""))
                       .collect(Collectors.toList());
@@ -893,6 +955,7 @@ public final class BusinessArtifactOperationsImpl {
             page,
             sortConverted,
             tenantIdConverted,
+            applicationCodeConverted,
             businessArtifactDefinitionIdConverted,
             businessArtifactDefinitionCodeConverted,
             valueConverted,
@@ -917,19 +980,26 @@ public final class BusinessArtifactOperationsImpl {
      *
      * Please refer to the method description for supported properties.
      * @param tenantId Filter by tenantId.
+     * @param applicationCode Filter by application codes.
      * @param businessArtifactDefinitionId Filter by an array of business artifact definition ids.
-     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes.
+     * @param businessArtifactDefinitionCode Filter by an array of business artifact definition codes. A code is only
+     * unique in its application: with
+     * `applicationCode`, only the definitions of those applications match.
      * @param value Filter by indexed field values. Each value is an expression with the format
      * `fieldCode operation value1 value2...` (space-separated).
      *
      * Supported operations: `eq`, `le`, `ge`, `between`, `contains`, `in`.
+     *
+     * It needs exactly one Business Artifact Definition: one `businessArtifactDefinitionId`, or one
+     * `businessArtifactDefinitionCode` that names only one definition. When several applications use that code,
+     * `applicationCode` says which.
      * @param deleted Soft-deleted Business Artifacts filtering mode; when omitted, `EXCLUDE` applies. With `INCLUDE` or
      * `ONLY`,
      * deleted Business Artifacts are returned with their `deletedAt` and `deletedBy` fields set. They are only
      * returned when the request identifies exactly one Business Artifact Definition — by exactly one
      * `businessArtifactDefinitionId`, or by exactly one `businessArtifactDefinitionCode` together with exactly one
-     * `tenantId` (codes are unique per tenant) — and the credentials can archive or supervise its Business
-     * Artifacts; otherwise they are silently left out.
+     * `tenantId` and exactly one `applicationCode` (a code is only unique in its application) — and the
+     * credentials can archive or supervise its Business Artifacts; otherwise they are silently left out.
      * @throws IllegalArgumentException thrown if parameters fail the validation.
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
@@ -941,6 +1011,7 @@ public final class BusinessArtifactOperationsImpl {
         Integer page,
         List<String> sort,
         List<UUID> tenantId,
+        List<String> applicationCode,
         List<UUID> businessArtifactDefinitionId,
         List<String> businessArtifactDefinitionCode,
         List<String> value,
@@ -951,6 +1022,7 @@ public final class BusinessArtifactOperationsImpl {
             page,
             sort,
             tenantId,
+            applicationCode,
             businessArtifactDefinitionId,
             businessArtifactDefinitionCode,
             value,
@@ -976,6 +1048,7 @@ public final class BusinessArtifactOperationsImpl {
         final Integer page = null;
         final List<String> sort = null;
         final List<UUID> tenantId = null;
+        final List<String> applicationCode = null;
         final List<UUID> businessArtifactDefinitionId = null;
         final List<String> businessArtifactDefinitionCode = null;
         final List<String> value = null;
@@ -985,6 +1058,7 @@ public final class BusinessArtifactOperationsImpl {
             page,
             sort,
             tenantId,
+            applicationCode,
             businessArtifactDefinitionId,
             businessArtifactDefinitionCode,
             value,

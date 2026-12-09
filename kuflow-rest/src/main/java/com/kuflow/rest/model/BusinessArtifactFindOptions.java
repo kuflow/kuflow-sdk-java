@@ -54,6 +54,12 @@ public class BusinessArtifactFindOptions {
     private final List<UUID> tenantIds = new LinkedList<>();
 
     /**
+     * Filter by application codes. With {@code businessArtifactDefinitionCodes}, only the definitions of those applications
+     * match: a code is only unique in its application.
+     */
+    private final List<String> applicationCodes = new LinkedList<>();
+
+    /**
      * Filter by an array of business artifact definition ids.
      */
     private final List<UUID> businessArtifactDefinitionIds = new LinkedList<>();
@@ -73,8 +79,9 @@ public class BusinessArtifactFindOptions {
      * {@link DeletedQueryParam#INCLUDE} or {@link DeletedQueryParam#ONLY}, deleted Business Artifacts are returned with their
      * {@code deletedAt} and {@code deletedBy} fields set. They are only returned when the request identifies exactly one
      * Business Artifact Definition (by exactly one {@code businessArtifactDefinitionId}, or by exactly one
-     * {@code businessArtifactDefinitionCode} together with exactly one {@code tenantId}) and the credentials can archive
-     * or supervise its Business Artifacts; otherwise they are silently left out.
+     * {@code businessArtifactDefinitionCode} together with exactly one {@code tenantId} and exactly one
+     * {@code applicationCode}, as a code is only unique in its application) and the credentials can archive or supervise
+     * its Business Artifacts; otherwise they are silently left out.
      */
     private DeletedQueryParam deleted;
 
@@ -164,6 +171,41 @@ public class BusinessArtifactFindOptions {
     public BusinessArtifactFindOptions removeTenantId(UUID tenantId) {
         Objects.requireNonNull(tenantId, "'tenantId' is required");
         this.tenantIds.remove(tenantId);
+
+        return this;
+    }
+
+    public List<String> getApplicationCodes() {
+        return List.copyOf(this.applicationCodes);
+    }
+
+    public BusinessArtifactFindOptions setApplicationCodes(List<String> applicationCodes) {
+        this.applicationCodes.clear();
+        if (applicationCodes != null) {
+            this.applicationCodes.addAll(applicationCodes);
+        }
+
+        return this;
+    }
+
+    public BusinessArtifactFindOptions setApplicationCode(String applicationCode) {
+        Objects.requireNonNull(applicationCode, "'applicationCode' is required");
+
+        return this.setApplicationCodes(List.of(applicationCode));
+    }
+
+    public BusinessArtifactFindOptions addApplicationCode(String applicationCode) {
+        Objects.requireNonNull(applicationCode, "'applicationCode' is required");
+        if (!this.applicationCodes.contains(applicationCode)) {
+            this.applicationCodes.add(applicationCode);
+        }
+
+        return this;
+    }
+
+    public BusinessArtifactFindOptions removeApplicationCode(String applicationCode) {
+        Objects.requireNonNull(applicationCode, "'applicationCode' is required");
+        this.applicationCodes.remove(applicationCode);
 
         return this;
     }

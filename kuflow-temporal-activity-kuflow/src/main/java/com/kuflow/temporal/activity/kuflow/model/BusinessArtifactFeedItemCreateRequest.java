@@ -41,6 +41,8 @@ public class BusinessArtifactFeedItemCreateRequest extends AbstractModel {
 
     private UUID businessArtifactDefinitionId;
 
+    private String applicationCode;
+
     private String businessArtifactDefinitionCode;
 
     /**
@@ -87,6 +89,18 @@ public class BusinessArtifactFeedItemCreateRequest extends AbstractModel {
 
     public void setBusinessArtifactDefinitionId(UUID businessArtifactDefinitionId) {
         this.businessArtifactDefinitionId = businessArtifactDefinitionId;
+    }
+
+    /**
+     * The code of the application of the business artifact definition: required with {@code businessArtifactDefinitionCode},
+     * as a code is only unique in its application.
+     */
+    public String getApplicationCode() {
+        return this.applicationCode;
+    }
+
+    public void setApplicationCode(String applicationCode) {
+        this.applicationCode = applicationCode;
     }
 
     public String getBusinessArtifactDefinitionCode() {
