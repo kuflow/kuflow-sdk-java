@@ -51,6 +51,7 @@
     <module>kuflow-temporal-common</module>
     <module>kuflow-temporal-activity-datasource</module>
     <module>kuflow-temporal-activity-email</module>
+    <module>kuflow-temporal-activity-hook</module>
     <module>kuflow-temporal-activity-kuflow</module>
     <module>kuflow-temporal-activity-s3</module>
     <module>kuflow-temporal-activity-robotframework</module>
@@ -139,6 +140,11 @@
       <dependency>
         <groupId>com.kuflow</groupId>
         <artifactId>kuflow-temporal-activity-datasource</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.kuflow</groupId>
+        <artifactId>kuflow-temporal-activity-hook</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

@@ -88,6 +88,34 @@ public final class ProcessItemDefinition implements JsonSerializable<ProcessItem
     @Generated
     private ProcessItemDefinitionTask task;
 
+    /*
+     * Activities of a worker of the organization that a task calls at a given moment, and waits for. Only a task has
+     * them. They belong to the task, not to a version of the Process Definition: every version has the same ones, and
+     * processes already started call them as they are now. So `updateProcessDefinition` changes them only while the
+     * draft is the only version that has the task.
+     *
+     * `processItemTaskPreComplete` is called when the task is completed, before it is, whoever completes it: a user,
+     * an application or a robot. The activity receives:
+     * - `processId` and `processItemId`;
+     * - `processDefinitionRef` and `processItemDefinitionRef`: the definitions and the versions that the process and
+     * the task run, so that a worker can tell apart the forms of the versions still running;
+     * - `completedBy`: the principal that completes the task (`id` and `type`: `USER`, `APPLICATION` or `SYSTEM`);
+     * - `data`: the data of the task, already valid for its form.
+     *
+     * It answers:
+     * - `result`: `OK` lets the task be completed; `OK_AND_UPDATE` completes it with the `data` of the answer, which
+     * has to be valid for the form of the task, read only fields included; `REJECTED` keeps the task as it is, and
+     * needs one `ERROR` message at least;
+     * - `messages`: each with a `level` (`INFO`, `WARN` or `ERROR`), a `message`, and an optional `path`, the JSON
+     * Pointer (RFC 6901) of a field in the data of the task, e.g. `/items/2/amount`; in a key, `~1` stands for `/`
+     * and `~0` for `~`. `ERROR` messages only go with `REJECTED`.
+     *
+     * When the task is completed, the messages are added to its log. An answer that breaks these rules is a failure
+     * of the hook: see `completeProcessItemTask`.
+     */
+    @Generated
+    private ProcessItemDefinitionHooks hooks;
+
     /**
      * Creates an instance of ProcessItemDefinition class.
      */
@@ -271,6 +299,74 @@ public final class ProcessItemDefinition implements JsonSerializable<ProcessItem
     }
 
     /**
+     * Get the hooks property: Activities of a worker of the organization that a task calls at a given moment, and waits
+     * for. Only a task has
+     * them. They belong to the task, not to a version of the Process Definition: every version has the same ones, and
+     * processes already started call them as they are now. So `updateProcessDefinition` changes them only while the
+     * draft is the only version that has the task.
+     *
+     * `processItemTaskPreComplete` is called when the task is completed, before it is, whoever completes it: a user,
+     * an application or a robot. The activity receives:
+     * - `processId` and `processItemId`;
+     * - `processDefinitionRef` and `processItemDefinitionRef`: the definitions and the versions that the process and
+     * the task run, so that a worker can tell apart the forms of the versions still running;
+     * - `completedBy`: the principal that completes the task (`id` and `type`: `USER`, `APPLICATION` or `SYSTEM`);
+     * - `data`: the data of the task, already valid for its form.
+     *
+     * It answers:
+     * - `result`: `OK` lets the task be completed; `OK_AND_UPDATE` completes it with the `data` of the answer, which
+     * has to be valid for the form of the task, read only fields included; `REJECTED` keeps the task as it is, and
+     * needs one `ERROR` message at least;
+     * - `messages`: each with a `level` (`INFO`, `WARN` or `ERROR`), a `message`, and an optional `path`, the JSON
+     * Pointer (RFC 6901) of a field in the data of the task, e.g. `/items/2/amount`; in a key, `~1` stands for `/`
+     * and `~0` for `~`. `ERROR` messages only go with `REJECTED`.
+     *
+     * When the task is completed, the messages are added to its log. An answer that breaks these rules is a failure
+     * of the hook: see `completeProcessItemTask`.
+     *
+     * @return the hooks value.
+     */
+    @Generated
+    public ProcessItemDefinitionHooks getHooks() {
+        return this.hooks;
+    }
+
+    /**
+     * Set the hooks property: Activities of a worker of the organization that a task calls at a given moment, and waits
+     * for. Only a task has
+     * them. They belong to the task, not to a version of the Process Definition: every version has the same ones, and
+     * processes already started call them as they are now. So `updateProcessDefinition` changes them only while the
+     * draft is the only version that has the task.
+     *
+     * `processItemTaskPreComplete` is called when the task is completed, before it is, whoever completes it: a user,
+     * an application or a robot. The activity receives:
+     * - `processId` and `processItemId`;
+     * - `processDefinitionRef` and `processItemDefinitionRef`: the definitions and the versions that the process and
+     * the task run, so that a worker can tell apart the forms of the versions still running;
+     * - `completedBy`: the principal that completes the task (`id` and `type`: `USER`, `APPLICATION` or `SYSTEM`);
+     * - `data`: the data of the task, already valid for its form.
+     *
+     * It answers:
+     * - `result`: `OK` lets the task be completed; `OK_AND_UPDATE` completes it with the `data` of the answer, which
+     * has to be valid for the form of the task, read only fields included; `REJECTED` keeps the task as it is, and
+     * needs one `ERROR` message at least;
+     * - `messages`: each with a `level` (`INFO`, `WARN` or `ERROR`), a `message`, and an optional `path`, the JSON
+     * Pointer (RFC 6901) of a field in the data of the task, e.g. `/items/2/amount`; in a key, `~1` stands for `/`
+     * and `~0` for `~`. `ERROR` messages only go with `REJECTED`.
+     *
+     * When the task is completed, the messages are added to its log. An answer that breaks these rules is a failure
+     * of the hook: see `completeProcessItemTask`.
+     *
+     * @param hooks the hooks value to set.
+     * @return the ProcessItemDefinition object itself.
+     */
+    @Generated
+    public ProcessItemDefinition setHooks(ProcessItemDefinitionHooks hooks) {
+        this.hooks = hooks;
+        return this;
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Generated
@@ -285,6 +381,7 @@ public final class ProcessItemDefinition implements JsonSerializable<ProcessItem
         jsonWriter.writeStringField("description", this.description);
         jsonWriter.writeJsonField("notifications", this.notifications);
         jsonWriter.writeJsonField("task", this.task);
+        jsonWriter.writeJsonField("hooks", this.hooks);
         return jsonWriter.writeEndObject();
     }
 
@@ -324,6 +421,8 @@ public final class ProcessItemDefinition implements JsonSerializable<ProcessItem
                     deserializedProcessItemDefinition.notifications = ProcessItemDefinitionNotifications.fromJson(reader);
                 } else if ("task".equals(fieldName)) {
                     deserializedProcessItemDefinition.task = ProcessItemDefinitionTask.fromJson(reader);
+                } else if ("hooks".equals(fieldName)) {
+                    deserializedProcessItemDefinition.hooks = ProcessItemDefinitionHooks.fromJson(reader);
                 } else {
                     reader.skipChildren();
                 }

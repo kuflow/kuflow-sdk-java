@@ -300,9 +300,9 @@ public final class ProcessPageItem extends AbstractDeleted {
         jsonWriter.writeStringField("id", Objects.toString(this.id, null));
         jsonWriter.writeStringField("state", this.state == null ? null : this.state.toString());
         jsonWriter.writeJsonField("processDefinitionRef", this.processDefinitionRef);
+        jsonWriter.writeStringField("initiatorId", Objects.toString(this.initiatorId, null));
         jsonWriter.writeStringField("tenantId", Objects.toString(this.tenantId, null));
         jsonWriter.writeStringField("uri", this.uri);
-        jsonWriter.writeStringField("initiatorId", Objects.toString(this.initiatorId, null));
         return jsonWriter.writeEndObject();
     }
 
@@ -353,14 +353,14 @@ public final class ProcessPageItem extends AbstractDeleted {
                     deserializedProcessPageItem.state = ProcessState.fromString(reader.getString());
                 } else if ("processDefinitionRef".equals(fieldName)) {
                     deserializedProcessPageItem.processDefinitionRef = ProcessDefinitionRef.fromJson(reader);
-                } else if ("tenantId".equals(fieldName)) {
-                    deserializedProcessPageItem.tenantId = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
-                } else if ("uri".equals(fieldName)) {
-                    deserializedProcessPageItem.uri = reader.getString();
                 } else if ("initiatorId".equals(fieldName)) {
                     deserializedProcessPageItem.initiatorId = reader.getNullable(nonNullReader ->
                         UUID.fromString(nonNullReader.getString())
                     );
+                } else if ("tenantId".equals(fieldName)) {
+                    deserializedProcessPageItem.tenantId = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
+                } else if ("uri".equals(fieldName)) {
+                    deserializedProcessPageItem.uri = reader.getString();
                 } else {
                     reader.skipChildren();
                 }

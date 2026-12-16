@@ -383,13 +383,13 @@ public final class Process extends AbstractDeleted {
         );
         jsonWriter.writeStringField("id", Objects.toString(this.id, null));
         jsonWriter.writeStringField("state", this.state == null ? null : this.state.toString());
+        jsonWriter.writeJsonField("processDefinitionRef", this.processDefinitionRef);
+        jsonWriter.writeStringField("initiatorId", Objects.toString(this.initiatorId, null));
         jsonWriter.writeStringField("tenantId", Objects.toString(this.tenantId, null));
         jsonWriter.writeStringField("uri", this.uri);
-        jsonWriter.writeJsonField("processDefinitionRef", this.processDefinitionRef);
         jsonWriter.writeJsonField("metadata", this.metadata);
         jsonWriter.writeJsonField("entity", this.entity);
         jsonWriter.writeJsonField("processRelated", this.processRelated);
-        jsonWriter.writeStringField("initiatorId", Objects.toString(this.initiatorId, null));
         return jsonWriter.writeEndObject();
     }
 
@@ -432,20 +432,20 @@ public final class Process extends AbstractDeleted {
                     deserializedProcess.id = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
                 } else if ("state".equals(fieldName)) {
                     deserializedProcess.state = ProcessState.fromString(reader.getString());
+                } else if ("processDefinitionRef".equals(fieldName)) {
+                    deserializedProcess.processDefinitionRef = ProcessDefinitionRef.fromJson(reader);
+                } else if ("initiatorId".equals(fieldName)) {
+                    deserializedProcess.initiatorId = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
                 } else if ("tenantId".equals(fieldName)) {
                     deserializedProcess.tenantId = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
                 } else if ("uri".equals(fieldName)) {
                     deserializedProcess.uri = reader.getString();
-                } else if ("processDefinitionRef".equals(fieldName)) {
-                    deserializedProcess.processDefinitionRef = ProcessDefinitionRef.fromJson(reader);
                 } else if ("metadata".equals(fieldName)) {
                     deserializedProcess.metadata = JsonValue.fromJson(reader);
                 } else if ("entity".equals(fieldName)) {
                     deserializedProcess.entity = JsonValue.fromJson(reader);
                 } else if ("processRelated".equals(fieldName)) {
                     deserializedProcess.processRelated = ProcessRelated.fromJson(reader);
-                } else if ("initiatorId".equals(fieldName)) {
-                    deserializedProcess.initiatorId = reader.getNullable(nonNullReader -> UUID.fromString(nonNullReader.getString()));
                 } else {
                     reader.skipChildren();
                 }

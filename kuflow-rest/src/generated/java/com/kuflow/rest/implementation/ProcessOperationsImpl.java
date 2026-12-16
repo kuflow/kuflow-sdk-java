@@ -506,7 +506,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @param size The number of records returned within a single API call.
      * @param page The page number of the current page in the returned records, 0 is the first page.
@@ -575,7 +575,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @param size The number of records returned within a single API call.
      * @param page The page number of the current page in the returned records, 0 is the first page.
@@ -703,7 +703,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @param size The number of records returned within a single API call.
      * @param page The page number of the current page in the returned records, 0 is the first page.
@@ -769,7 +769,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
@@ -808,7 +808,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @param size The number of records returned within a single API call.
      * @param page The page number of the current page in the returned records, 0 is the first page.
@@ -877,7 +877,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @param size The number of records returned within a single API call.
      * @param page The page number of the current page in the returned records, 0 is the first page.
@@ -1005,7 +1005,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @param size The number of records returned within a single API call.
      * @param page The page number of the current page in the returned records, 0 is the first page.
@@ -1072,7 +1072,7 @@ public final class ProcessOperationsImpl {
      *
      * List all the Processes that have been created and the credentials has access.
      *
-     * Available sort query values: id, createdAt, lastModifiedAt.
+     * Available sort query values: createdAt, lastModifiedAt.
      *
      * @throws DefaultErrorException thrown if the request is rejected by server.
      * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.
